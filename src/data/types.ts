@@ -160,7 +160,10 @@ export interface Dataset {
     cliente: string;
     transportadora: string;
     periodo: string;
+    /** Meses com fichas (frete, Livre G1, Resultado G1). */
     meses: string[];
+    /** Meses com custo G1 (Sienge); pode ir além de meses (ex.: novembro sem fichas). Só a aba Custos usa. */
+    mesesCustos?: string[];
     placas: string[];
     gerado: string;
     /** Meses com parte estimada e o motivo (chave 'YYYY-MM'). */

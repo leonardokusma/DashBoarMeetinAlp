@@ -97,7 +97,7 @@ export function costsPage(ctx: PageContext): HTMLElement[] {
           },
         ],
       },
-      ariaLabel: 'Gasto mensal com combustível e km rodado por mês, de julho a outubro.',
+      ariaLabel: 'Gasto mensal com combustível e km rodado por mês, de julho a novembro; novembro sem km.',
     },
     ctx.pending,
   );
@@ -169,7 +169,7 @@ export function costsPage(ctx: PageContext): HTMLElement[] {
           data: sienge.map((s) => Math.round((s.grupos[g] ?? 0) * 100) / 100),
         })),
       },
-      ariaLabel: 'Custos operacionais por grupo G1, de julho a outubro (julho e agosto com parte estimada).',
+      ariaLabel: 'Custos operacionais por grupo G1, de julho a novembro (julho e agosto com parte estimada).',
     },
     ctx.pending,
   );

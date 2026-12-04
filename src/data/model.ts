@@ -27,6 +27,11 @@ function matchPlaca(f: Filter, placa: string): boolean {
   return f.placa === ALL_PLATES || f.placa === placa;
 }
 
+/** Meses da aba Custos: os meses com fichas mais os que só têm custo G1 (Sienge). */
+export function mesesCustos(ds: Dataset = dataset): string[] {
+  return ds.meta.mesesCustos ?? ds.meta.meses;
+}
+
 export function selectPlacaMes(f: Filter, ds: Dataset = dataset): PlacaMes[] {
   return ds.placaMes.filter((r) => matchMes(f, r.mes) && matchPlaca(f, r.placa));
 }
@@ -72,6 +77,10 @@ export interface ResultTotals {
   extras: number;
   /** parte do Sienge que é estimativa (jul/ago) */
   estimado: number;
+  /** parcela dos caminhões: investimento, fora do resultado operacional */
+  investimento: number;
+  /** Resultado G1 antes da parcela dos caminhões */
+  resultadoOperacional: number;
   resultadoG1: number;
   meses: string[];
   /** meses do filtro que têm parte estimada */
@@ -84,12 +93,16 @@ export function resultTotals(rows: readonly PlacaMes[]): ResultTotals | null {
   const livreG1 = sum(r.map((x) => x.livreG1));
   const sienge = sum(r.map((x) => x.siengeTotal ?? 0));
   const extras = sum(r.map((x) => x.despesasExtrasRateio));
+  const investimento = sum(r.map((x) => x.parcela));
+  const resultadoG1 = livreG1 - sienge - extras;
   return {
     livreG1,
     sienge,
     extras,
     estimado: sum(r.map((x) => x.siengeEstimado ?? 0)),
-    resultadoG1: livreG1 - sienge - extras,
+    investimento,
+    resultadoOperacional: resultadoG1 + investimento,
+    resultadoG1,
     meses: [...new Set(r.map((x) => x.mes))].sort(),
     mesesEstimados: [...new Set(r.filter((x) => (x.siengeEstimado ?? 0) > 0).map((x) => x.mes))].sort(),
   };
@@ -101,7 +114,12 @@ export interface WaterfallStep {
   kind: 'start' | 'delta' | 'total';
 }
 
-/** Cascata: frete -> Livre G1 (-> Resultado G1 quando há Sienge). */
+export const LABEL_INVESTIMENTO = 'Investimento (parcela)';
+
+/**
+ * Cascata: frete -> despesas operacionais -> Resultado operacional -> investimento (parcela) -> Resultado G1.
+ * Sem Sienge no filtro, para no Livre G1 (com a parcela também separada no fim).
+ */
 export function waterfallSteps(rows: readonly PlacaMes[]): { steps: WaterfallStep[]; withResult: boolean } {
   const withS = rowsWithSienge(rows);
   const base = withS.length > 0 ? withS : [...rows];
@@ -110,16 +128,22 @@ export function waterfallSteps(rows: readonly PlacaMes[]): { steps: WaterfallSte
     { label: 'Frete', value: t.faturamento, kind: 'start' },
     { label: 'Contrato', value: -t.despesaAlp, kind: 'delta' },
     { label: 'Combustível', value: -t.combustivel, kind: 'delta' },
-    { label: 'Parcela', value: -t.parcela, kind: 'delta' },
     { label: 'Manutenção/IPVA/seguro', value: -t.manutencaoAlp, kind: 'delta' },
-    { label: 'Livre G1', value: t.livreG1, kind: 'total' },
   ];
-  if (withS.length === 0) return { steps, withResult: false };
-  const rt = resultTotals(withS);
-  if (!rt) return { steps, withResult: false };
+  const rt = withS.length > 0 ? resultTotals(withS) : null;
+  if (!rt) {
+    steps.push(
+      { label: 'Livre G1 antes do investimento', value: t.livreG1 + t.parcela, kind: 'total' },
+      { label: LABEL_INVESTIMENTO, value: -t.parcela, kind: 'delta' },
+      { label: 'Livre G1', value: t.livreG1, kind: 'total' },
+    );
+    return { steps, withResult: false };
+  }
   steps.push(
     { label: 'Custos G1', value: -rt.sienge, kind: 'delta' },
     { label: 'Outras', value: -rt.extras, kind: 'delta' },
+    { label: 'Resultado operacional', value: rt.resultadoOperacional, kind: 'total' },
+    { label: LABEL_INVESTIMENTO, value: -rt.investimento, kind: 'delta' },
     { label: 'Resultado G1', value: rt.resultadoG1, kind: 'total' },
   );
   return { steps, withResult: true };
@@ -129,6 +153,7 @@ export interface MonthPoint {
   mes: string;
   faturamento: number;
   livreG1: number;
+  resultadoOperacional: number | null;
   resultadoG1: number | null;
 }
 
@@ -141,6 +166,7 @@ export function monthlySeries(placa: string, ds: Dataset = dataset): MonthPoint[
       mes,
       faturamento: t.faturamento,
       livreG1: t.livreG1,
+      resultadoOperacional: rt ? rt.resultadoOperacional : null,
       resultadoG1: rt ? rt.resultadoG1 : null,
     };
   });
@@ -150,6 +176,7 @@ export interface PlateRow extends Totals {
   placa: string;
   litros: number | null;
   kmPorLitro: number | null;
+  resultadoOperacional: number | null;
   resultadoG1: number | null;
 }
 
@@ -166,6 +193,7 @@ export function plateRanking(f: Filter, ds: Dataset = dataset): PlateRow[] {
       placa,
       litros: km.length ? litros : null,
       kmPorLitro: km.length && litros > 0 ? kmSum / litros : null,
+      resultadoOperacional: rt ? rt.resultadoOperacional : null,
       resultadoG1: rt ? rt.resultadoG1 : null,
     };
   });
@@ -271,7 +299,7 @@ export function kmRows(f: Filter, ds: Dataset = dataset): KmPlaca[] {
 // ---------- Custos ----------
 
 export function siengeByGroup(f: Filter, ds: Dataset = dataset): Array<{ mes: string; grupos: Record<string, number> }> {
-  return ds.meta.meses
+  return mesesCustos(ds)
     .filter((mes) => ds.sienge.some((s) => s.mes === mes))
     .map((mes) => {
       const grupos: Record<string, number> = {};
@@ -282,14 +310,16 @@ export function siengeByGroup(f: Filter, ds: Dataset = dataset): Array<{ mes: st
     });
 }
 
-export function manutencaoMensal(f: Filter, ds: Dataset = dataset): Array<{ mes: string; alp: number; g1: number | null }> {
-  return ds.meta.meses.map((mes) => {
+/** Manutenção por mês: ALP (fichas) e G1 (Sienge). null no lado sem fonte no mês (ex.: ALP em novembro, sem fichas). */
+export function manutencaoMensal(f: Filter, ds: Dataset = dataset): Array<{ mes: string; alp: number | null; g1: number | null }> {
+  return mesesCustos(ds).map((mes) => {
     const rows = selectPlacaMes({ mes, placa: f.placa }, ds);
-    const g1Known = rows.every((r) => r.manutencaoG1 !== null);
+    const temSienge = ds.sienge.some((s) => s.mes === mes);
+    const g1 = ds.manutencao.filter((l) => l.origem === 'G1' && l.mes === mes && matchPlaca(f, l.placa));
     return {
       mes,
-      alp: sum(rows.map((r) => r.manutencaoAlp)),
-      g1: g1Known ? sum(rows.map((r) => r.manutencaoG1 ?? 0)) : null,
+      alp: rows.length > 0 ? sum(rows.map((r) => r.manutencaoAlp)) : null,
+      g1: temSienge ? sum(g1.map((l) => l.valor)) : null,
     };
   });
 }
@@ -336,7 +366,7 @@ function groupCodeOf(codigo: string): string {
  * então nada é contado duas vezes.
  */
 export function siengeArvore(f: Filter, ds: Dataset = dataset): { grupos: ContaNode[]; total: ContaNode } {
-  const meses = ds.meta.meses.filter((m) => ds.sienge.some((s) => s.mes === m));
+  const meses = mesesComSienge(ds);
   const leaves = new Map<string, ContaNode>();
   for (const s of ds.sienge) {
     if (!matchPlaca(f, s.placa)) continue;
@@ -382,7 +412,7 @@ export function siengeArvore(f: Filter, ds: Dataset = dataset): { grupos: ContaN
 
 /** Meses com custo do Sienge (relatório ou estimativa). */
 export function mesesComSienge(ds: Dataset = dataset): string[] {
-  return ds.meta.meses.filter((m) => ds.sienge.some((s) => s.mes === m));
+  return mesesCustos(ds).filter((m) => ds.sienge.some((s) => s.mes === m));
 }
 
 /** Despesas do mês por categoria (para o gráfico da visão geral). */
@@ -429,8 +459,8 @@ const ORDEM_GRUPOS_SIENGE = ['Mão de obra', 'Veículos, peças e pneus', 'Encar
 
 export interface ParteDespesa {
   nome: string;
-  /** 'alp' = descontado no acerto da ALP; 'g1' = pago pela G1 */
-  lado: 'alp' | 'g1';
+  /** 'alp' = descontado no acerto da ALP; 'g1' = pago pela G1; 'investimento' = parcela dos caminhões */
+  lado: 'alp' | 'g1' | 'investimento';
   valor: number;
 }
 
@@ -440,12 +470,18 @@ export interface FaturamentoDespesasMes {
   /** quantidade de fretes do mês */
   fretes: number;
   partes: ParteDespesa[];
+  /** despesas operacionais + investimento */
   totalDespesas: number;
-  /** faturamento menos todas as despesas = Resultado G1 */
+  /** só despesas operacionais (sem a parcela) */
+  totalOperacional: number;
+  investimento: number;
+  /** faturamento menos despesas operacionais = Resultado operacional */
+  saldoOperacional: number;
+  /** faturamento menos tudo (inclusive investimento) = Resultado G1 */
   saldo: number;
 }
 
-/** Nomes das partes de despesa na ordem do gráfico (ALP primeiro, depois G1). */
+/** Nomes das partes na ordem do gráfico: ALP, G1, outras e por último o investimento (parcela). */
 export function nomesPartesDespesa(ds: Dataset = dataset): string[] {
   const grupos = new Set<string>();
   for (const r of ds.placaMes) for (const g of Object.keys(r.sienge ?? {})) grupos.add(g);
@@ -453,7 +489,7 @@ export function nomesPartesDespesa(ds: Dataset = dataset): string[] {
     ...ORDEM_GRUPOS_SIENGE.filter((g) => grupos.has(g)),
     ...[...grupos].filter((g) => !ORDEM_GRUPOS_SIENGE.includes(g)).sort(),
   ];
-  return ['Contrato', 'Combustível', 'Parcela', 'Manutenção/IPVA/seguro', ...ordenados, 'Outras'];
+  return ['Contrato', 'Combustível', 'Manutenção/IPVA/seguro', ...ordenados, 'Outras', LABEL_INVESTIMENTO];
 }
 
 export function faturamentoDespesasMensal(placa: string, ds: Dataset = dataset): FaturamentoDespesasMes[] {
@@ -464,18 +500,30 @@ export function faturamentoDespesasMensal(placa: string, ds: Dataset = dataset):
     const valores: Record<string, number> = {
       Contrato: t.despesaAlp,
       Combustível: t.combustivel,
-      Parcela: t.parcela,
+      [LABEL_INVESTIMENTO]: t.parcela,
       'Manutenção/IPVA/seguro': t.manutencaoAlp,
       Outras: sum(rows.map((r) => r.despesasExtrasRateio)),
     };
     for (const r of rows) for (const [g, v] of Object.entries(r.sienge ?? {})) valores[g] = (valores[g] ?? 0) + v;
     const partes = nomes.map((nome): ParteDespesa => ({
       nome,
-      lado: ['Contrato', 'Combustível', 'Parcela', 'Manutenção/IPVA/seguro'].includes(nome) ? 'alp' : 'g1',
+      lado: nome === LABEL_INVESTIMENTO ? 'investimento' : ['Contrato', 'Combustível', 'Manutenção/IPVA/seguro'].includes(nome) ? 'alp' : 'g1',
       valor: round2(valores[nome] ?? 0),
     }));
     const totalDespesas = sum(partes.map((p) => p.valor));
-    return { mes, faturamento: t.faturamento, fretes: t.fretes, partes, totalDespesas, saldo: t.faturamento - totalDespesas };
+    const investimento = sum(partes.filter((p) => p.lado === 'investimento').map((p) => p.valor));
+    const totalOperacional = totalDespesas - investimento;
+    return {
+      mes,
+      faturamento: t.faturamento,
+      fretes: t.fretes,
+      partes,
+      totalDespesas,
+      totalOperacional,
+      investimento,
+      saldoOperacional: t.faturamento - totalOperacional,
+      saldo: t.faturamento - totalDespesas,
+    };
   });
 }
 

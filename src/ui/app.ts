@@ -1,4 +1,4 @@
-import { ALL_MONTHS, ALL_PLATES, dataset } from '../data/model';
+import { ALL_MONTHS, ALL_PLATES, dataset, mesesCustos } from '../data/model';
 import type { Filter } from '../data/types';
 import type { PendingChart } from './components';
 import { el } from './dom';
@@ -41,7 +41,7 @@ function readHash(): State {
   return {
     page,
     filter: {
-      mes: mes && dataset.meta.meses.includes(mes) ? mes : ALL_MONTHS,
+      mes: mes && mesesCustos().includes(mes) ? mes : ALL_MONTHS,
       placa: placa && dataset.meta.placas.includes(placa) ? placa : ALL_PLATES,
     },
   };
@@ -79,6 +79,12 @@ export function mountApp(root: HTMLElement): void {
   function renderAll(): void {
     writeHash(state);
     const def = PAGES.find((p) => p.id === state.page) ?? PAGES[0]!;
+    // só a aba Custos tem meses sem ficha (ex.: novembro); nas outras o filtro volta para todos os meses
+    const mesesDaPagina = def.id === 'custos' ? mesesCustos() : dataset.meta.meses;
+    if (state.filter.mes !== ALL_MONTHS && !mesesDaPagina.includes(state.filter.mes)) {
+      state = { ...state, filter: { ...state.filter, mes: ALL_MONTHS } };
+      writeHash(state);
+    }
 
     header.replaceChildren(
       el('div', { className: 'header__brand' }, [
@@ -89,7 +95,7 @@ export function mountApp(root: HTMLElement): void {
         select(
           'Mês',
           state.filter.mes,
-          [[ALL_MONTHS, 'Todos os meses'], ...dataset.meta.meses.map((m): [string, string] => [m, formatMonthLong(m)])],
+          [[ALL_MONTHS, 'Todos os meses'], ...mesesDaPagina.map((m): [string, string] => [m, formatMonthLong(m)])],
           def.filters.mes,
           (v) => {
             state = { ...state, filter: { ...state.filter, mes: v } };

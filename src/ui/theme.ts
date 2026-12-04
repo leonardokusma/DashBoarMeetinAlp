@@ -16,6 +16,8 @@ export const colors = {
   neutralSoft: '#BCC4CE',
   alp: '#0057FF',
   g1: '#B45309',
+  /** parcela dos caminhões (investimento) */
+  investimento: '#6D28D9',
 } as const;
 
 export const FONT_FAMILY = "Inter, 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif";
@@ -23,11 +25,10 @@ export const FONT_FAMILY = "Inter, 'Segoe UI', system-ui, -apple-system, Roboto,
 /** Paleta sóbria para séries categóricas (grupos de custo). */
 export const seriesColors = ['#0057FF', '#5C8DFF', '#A3BFFF', '#3E4C59', '#7B8794', '#CBD2D9'];
 
-/** Cores das partes de despesa: tons de azul e cinza para o que a ALP desconta, tons de laranja para a G1. */
+/** Cores das partes de despesa: azul e cinza para o que a ALP desconta, laranja para a G1, roxo para o investimento. */
 export const despesaColors: Record<string, string> = {
   Contrato: '#0057FF',
   Combustível: '#5C8DFF',
-  Parcela: '#A3BFFF',
   'Manutenção/IPVA/seguro': '#3E4C59',
   'Mão de obra': '#B45309',
   'Veículos, peças e pneus': '#D97706',
@@ -35,6 +36,7 @@ export const despesaColors: Record<string, string> = {
   Materiais: '#FCD34D',
   Outros: '#E8C99B',
   Outras: '#BCC4CE',
+  'Investimento (parcela)': '#6D28D9',
 };
 
 export const baseOption: ChartOption = {

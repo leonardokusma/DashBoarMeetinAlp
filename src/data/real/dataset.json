@@ -2,12 +2,20 @@
  "meta": {
   "cliente": "ALP / Brucker",
   "transportadora": "G1 Transporte",
-  "periodo": "jul a out/2026",
+  "periodo": "jul a nov/2026",
   "meses": [
    "2026-07",
    "2026-08",
    "2026-09",
-   "2026-10"
+   "2026-10",
+   "2026-11"
+  ],
+  "mesesCustos": [
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
   ],
   "placas": [
    "SEI2B55",
@@ -19,19 +27,21 @@
    "JCF7A27",
    "JCG0H51"
   ],
-  "gerado": "2026-11-19",
+  "gerado": "2026-12-04",
   "estimativas": {
    "2026-07": "Sem relatório do Sienge. Despesas G1 estimadas com o modelo de agosto, já com a folha, mais R$ 10.000.",
    "2026-08": "Folha de pagamento completada com o modelo de setembro, com salários, INSS e FGTS, e R$ 2.500 a mais na JCG0H51."
   },
   "premissas": [
    "Julho a outubro vêm das fichas de acerto da ALP. Despesa ALP a 25% do frete (28% na SEI2B55); em outubro a ficha da JCG8H84 cobra 28% e a base recalcula a 25%.",
+   "Novembro vem da planilha de faturamento, até saírem as fichas. A base recalcula a 25% a SEI0H92 e a JCG8H84 (a planilha usa 28%) e usa a fórmula do Livre G1 na JCF7A27 (a planilha tem 0 digitado). As extras Adm de novembro repetem as de outubro.",
    "Despesas G1 vêm dos relatórios do Sienge, só contas filhas de saídas. Contas pai não são somadas e as receitas são ignoradas.",
    "Impostos fora da conta: PIS, COFINS, CSLL, ICMS, reparcelamentos e retenções. Ficam apenas INSS e FGTS.",
    "Ajuda de custo cortada pela metade em setembro e outubro. Em agosto, a conta Benefícios fica integral.",
    "Despesas extras Adm somadas ao resultado e rateadas igualmente entre as 8 placas: salário TS, aluguel e telefone, R$ 6.763 por mês.",
    "Agosto: folha completada com a de setembro e R$ 2.500 a mais na JCG0H51. Julho: sem relatório, usa o modelo de agosto mais R$ 10.000. Os ajustes estimados entram metade em peças e pneus e metade em mão de obra. Meses marcados com * têm parte estimada.",
-   "Peso só existe para outubro, vindo da aba Base do Excel de outubro. Fretes de outubro que só estão nas fichas ficam sem peso. Para julho a setembro não há fonte de peso na pasta de dados.",
+   "Peso só existe para outubro e novembro, vindo da aba Base das planilhas. Fretes de outubro que só estão nas fichas ficam sem peso. Para julho a setembro não há fonte de peso na pasta de dados.",
+   "Novembro não tem litros de diesel nem hodômetro (a aba Abastecimento da planilha está vazia): fica fora do preço do diesel e do km rodado.",
    "Km rodado: julho e agosto vêm das planilhas de abastecimento. Setembro e outubro são a diferença entre as últimas leituras de hodômetro de cada mês (relatório do cartão e aba Abastecimento do Excel de outubro). A JCG0H51 não tem leitura em setembro, então o km de setembro e outubro dela é o rodado entre agosto e outubro dividido pelos litros de cada mês."
   ]
  },
@@ -930,6 +940,237 @@
    "resultadoG1": -6405.5,
    "manutencaoG1": 3273.41,
    "manutencaoTotal": 10963.34
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "fretes": 10,
+   "semCte": 0,
+   "pesoKg": 257790.0,
+   "faturamento": 71651.18,
+   "despesaAlp": 20062.33,
+   "pctAlp": 0.28,
+   "combustivel": 29945.76,
+   "parcela": 10000.0,
+   "manutencaoIpvaSeguro": 8671.18,
+   "livreG1": 2971.91,
+   "despesasExtrasRateio": 845.38,
+   "alertas": [],
+   "manutencaoAlp": 8671.18,
+   "sienge": {
+    "Materiais": 215.78,
+    "Mão de obra": 9556.85,
+    "Veículos, peças e pneus": 1169.36,
+    "Encargos INSS e FGTS": 5676.39
+   },
+   "siengeTotal": 16618.38,
+   "siengeEstimado": 0.0,
+   "resultadoG1": -14491.85,
+   "manutencaoG1": 1109.36,
+   "manutencaoTotal": 9780.54
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "fretes": 10,
+   "semCte": 0,
+   "pesoKg": 252790.0,
+   "faturamento": 76871.8,
+   "despesaAlp": 19217.95,
+   "pctAlp": 0.25,
+   "combustivel": 28529.93,
+   "parcela": 10000.0,
+   "manutencaoIpvaSeguro": 3808.99,
+   "livreG1": 15314.93,
+   "despesasExtrasRateio": 845.38,
+   "alertas": [],
+   "manutencaoAlp": 3808.99,
+   "sienge": {
+    "Materiais": 214.58,
+    "Mão de obra": 14039.67,
+    "Veículos, peças e pneus": 1810.88,
+    "Encargos INSS e FGTS": 5676.39
+   },
+   "siengeTotal": 21741.52,
+   "siengeEstimado": 0.0,
+   "resultadoG1": -7271.97,
+   "manutencaoG1": 1810.88,
+   "manutencaoTotal": 5619.87
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "fretes": 11,
+   "semCte": 0,
+   "pesoKg": 251830.0,
+   "faturamento": 70730.43,
+   "despesaAlp": 17682.61,
+   "pctAlp": 0.25,
+   "combustivel": 23456.93,
+   "parcela": 10000.0,
+   "manutencaoIpvaSeguro": 6194.69,
+   "livreG1": 13396.2,
+   "despesasExtrasRateio": 845.38,
+   "alertas": [],
+   "manutencaoAlp": 6194.69,
+   "sienge": {
+    "Materiais": 214.58,
+    "Mão de obra": 11181.3,
+    "Veículos, peças e pneus": 2149.34,
+    "Encargos INSS e FGTS": 5676.39
+   },
+   "siengeTotal": 19221.61,
+   "siengeEstimado": 0.0,
+   "resultadoG1": -6670.79,
+   "manutencaoG1": 2149.34,
+   "manutencaoTotal": 8344.03
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "fretes": 10,
+   "semCte": 0,
+   "pesoKg": 223690.0,
+   "faturamento": 70569.75,
+   "despesaAlp": 17642.44,
+   "pctAlp": 0.25,
+   "combustivel": 28952.42,
+   "parcela": 10000.0,
+   "manutencaoIpvaSeguro": 5904.43,
+   "livreG1": 8070.46,
+   "despesasExtrasRateio": 845.38,
+   "alertas": [
+    "Despesa ALP recalculada: Planilha usa 28% do frete; base usa 25% do contrato (ficha R$ 20000.16, base R$ 17642.44)."
+   ],
+   "manutencaoAlp": 5904.43,
+   "sienge": {
+    "Materiais": 726.46,
+    "Mão de obra": 8593.75,
+    "Veículos, peças e pneus": 541.04,
+    "Encargos INSS e FGTS": 5676.39
+   },
+   "siengeTotal": 15537.64,
+   "siengeEstimado": 0.0,
+   "resultadoG1": -8312.56,
+   "manutencaoG1": 541.04,
+   "manutencaoTotal": 6445.47
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "fretes": 9,
+   "semCte": 0,
+   "pesoKg": 238080.0,
+   "faturamento": 61068.01,
+   "despesaAlp": 15267.0,
+   "pctAlp": 0.25,
+   "combustivel": 25900.97,
+   "parcela": 10000.0,
+   "manutencaoIpvaSeguro": 3526.03,
+   "livreG1": 6374.01,
+   "despesasExtrasRateio": 845.38,
+   "alertas": [
+    "Despesa ALP recalculada: Planilha usa 28% do frete; base usa 25% do contrato (ficha R$ 17099.04, base R$ 15267.0)."
+   ],
+   "manutencaoAlp": 3526.03,
+   "sienge": {
+    "Materiais": 214.58,
+    "Mão de obra": 10949.61,
+    "Veículos, peças e pneus": 3294.37,
+    "Encargos INSS e FGTS": 5676.39
+   },
+   "siengeTotal": 20134.95,
+   "siengeEstimado": 0.0,
+   "resultadoG1": -14606.32,
+   "manutencaoG1": 3294.37,
+   "manutencaoTotal": 6820.4
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "fretes": 13,
+   "semCte": 0,
+   "pesoKg": 243640.0,
+   "faturamento": 74791.03,
+   "despesaAlp": 18697.76,
+   "pctAlp": 0.25,
+   "combustivel": 17028.48,
+   "parcela": 10000.0,
+   "manutencaoIpvaSeguro": 5457.67,
+   "livreG1": 23607.12,
+   "despesasExtrasRateio": 845.38,
+   "alertas": [],
+   "manutencaoAlp": 5457.67,
+   "sienge": {
+    "Materiais": 214.58,
+    "Mão de obra": 8450.12,
+    "Veículos, peças e pneus": 6252.88,
+    "Encargos INSS e FGTS": 5676.39
+   },
+   "siengeTotal": 20593.97,
+   "siengeEstimado": 0.0,
+   "resultadoG1": 2167.77,
+   "manutencaoG1": 6252.88,
+   "manutencaoTotal": 11710.55
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "fretes": 5,
+   "semCte": 0,
+   "pesoKg": 118120.0,
+   "faturamento": 35243.92,
+   "despesaAlp": 8810.98,
+   "pctAlp": 0.25,
+   "combustivel": 19977.46,
+   "parcela": 20000.0,
+   "manutencaoIpvaSeguro": 3989.53,
+   "livreG1": -17534.05,
+   "despesasExtrasRateio": 845.38,
+   "alertas": [
+    "Planilha lança 2 parcelas no mês; a confirmar com a ficha"
+   ],
+   "manutencaoAlp": 3989.53,
+   "sienge": {
+    "Materiais": 214.58,
+    "Mão de obra": 2213.74,
+    "Veículos, peças e pneus": 5537.09,
+    "Outros": 957.45,
+    "Encargos INSS e FGTS": 5676.39
+   },
+   "siengeTotal": 14599.25,
+   "siengeEstimado": 0.0,
+   "resultadoG1": -32978.68,
+   "manutencaoG1": 5537.09,
+   "manutencaoTotal": 9526.62
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "fretes": 11,
+   "semCte": 0,
+   "pesoKg": 263820.0,
+   "faturamento": 70409.92,
+   "despesaAlp": 17602.48,
+   "pctAlp": 0.25,
+   "combustivel": 31073.91,
+   "parcela": 10000.0,
+   "manutencaoIpvaSeguro": 3817.91,
+   "livreG1": 7915.62,
+   "despesasExtrasRateio": 845.38,
+   "alertas": [],
+   "manutencaoAlp": 3817.91,
+   "sienge": {
+    "Materiais": 214.58,
+    "Mão de obra": 6805.12,
+    "Veículos, peças e pneus": 6860.96,
+    "Encargos INSS e FGTS": 5676.39
+   },
+   "siengeTotal": 19557.05,
+   "siengeEstimado": 0.0,
+   "resultadoG1": -12486.81,
+   "manutencaoG1": 6860.96,
+   "manutencaoTotal": 10678.87
   }
  ],
  "extras": [
@@ -1001,6 +1242,24 @@
   },
   {
    "mes": "2026-10",
+   "plano": "Salário",
+   "descricao": "Salario Ts",
+   "valor": 3000.0
+  },
+  {
+   "mes": "2026-11",
+   "plano": "Aluguel",
+   "descricao": "Aluguel Escritório",
+   "valor": 2563.0
+  },
+  {
+   "mes": "2026-11",
+   "plano": "Conta  Telefone",
+   "descricao": "Vivo",
+   "valor": 1200.0
+  },
+  {
+   "mes": "2026-11",
    "plano": "Salário",
    "descricao": "Salario Ts",
    "valor": 3000.0
@@ -3877,6 +4136,582 @@
    "conta": "Serviços de Lavagem",
    "valor": 300.0,
    "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.01",
+   "conta": "INSS Funcionários",
+   "valor": 4948.03,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.03",
+   "conta": "FGTS",
+   "valor": 728.36,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "grupo": "Materiais",
+   "codigo": "2.01.01.01",
+   "conta": "Materiais Civis",
+   "valor": 214.58,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.01",
+   "conta": "Salários e Ordenados",
+   "valor": 6223.02,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.04",
+   "conta": "13º Salário",
+   "valor": 2227.1,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.05",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 511.88,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.13",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 5741.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.01",
+   "conta": "INSS Funcionários",
+   "valor": 4948.03,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.03",
+   "conta": "FGTS",
+   "valor": 728.36,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Materiais",
+   "codigo": "2.01.01.01",
+   "conta": "Materiais Civis",
+   "valor": 214.58,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.01",
+   "conta": "Salários e Ordenados",
+   "valor": 1886.67,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.04",
+   "conta": "13º Salário",
+   "valor": 279.17,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.04.04",
+   "conta": "Custeio de Treinamento",
+   "valor": 47.9,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Outros",
+   "codigo": "2.01.07.01",
+   "conta": "Passagens - Viagens",
+   "valor": 397.45,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Outros",
+   "codigo": "2.01.07.02",
+   "conta": "Hospedagem - Viagens",
+   "valor": 560.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.05",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 2597.09,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.06",
+   "conta": "Serviços de Manutenção - Equip,Veiculos e Maquinas",
+   "valor": 1625.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.13",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 465.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.14",
+   "conta": "Serviços de Lavagem",
+   "valor": 850.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.01",
+   "conta": "INSS Funcionários",
+   "valor": 4948.03,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.03",
+   "conta": "FGTS",
+   "valor": 728.36,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Materiais",
+   "codigo": "2.01.01.01",
+   "conta": "Materiais Civis",
+   "valor": 214.58,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.01",
+   "conta": "Salários e Ordenados",
+   "valor": 5129.51,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.04",
+   "conta": "13º Salário",
+   "valor": 1675.61,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.05",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 1520.95,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.06",
+   "conta": "Serviços de Manutenção - Equip,Veiculos e Maquinas",
+   "valor": 85.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.13",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 5255.01,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.01",
+   "conta": "INSS Funcionários",
+   "valor": 4948.03,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.03",
+   "conta": "FGTS",
+   "valor": 728.36,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "grupo": "Materiais",
+   "codigo": "2.01.01.01",
+   "conta": "Materiais Civis",
+   "valor": 214.58,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.01",
+   "conta": "Salários e Ordenados",
+   "valor": 7048.94,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.04",
+   "conta": "13º Salário",
+   "valor": 3900.67,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.05",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 1751.88,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.13",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 1542.49,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.01",
+   "conta": "INSS Funcionários",
+   "valor": 4948.03,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.03",
+   "conta": "FGTS",
+   "valor": 728.36,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "grupo": "Materiais",
+   "codigo": "2.01.01.01",
+   "conta": "Materiais Civis",
+   "valor": 214.58,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "grupo": "Materiais",
+   "codigo": "2.01.10.06",
+   "conta": "Peças e Componentes - Móveis e Utensílios",
+   "valor": 511.88,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.01",
+   "conta": "Salários e Ordenados",
+   "valor": 5849.05,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.04",
+   "conta": "13º Salário",
+   "valor": 2744.7,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.05",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 21.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.13",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 520.04,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.01",
+   "conta": "INSS Funcionários",
+   "valor": 4948.03,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.03",
+   "conta": "FGTS",
+   "valor": 728.36,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "grupo": "Materiais",
+   "codigo": "2.01.01.01",
+   "conta": "Materiais Civis",
+   "valor": 214.58,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.01",
+   "conta": "Salários e Ordenados",
+   "valor": 6559.89,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.04",
+   "conta": "13º Salário",
+   "valor": 4621.41,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.05",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 1336.88,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.13",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 512.46,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.14",
+   "conta": "Serviços de Lavagem",
+   "valor": 300.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.01",
+   "conta": "INSS Funcionários",
+   "valor": 4948.03,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.03",
+   "conta": "FGTS",
+   "valor": 728.36,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Materiais",
+   "codigo": "2.01.01.01",
+   "conta": "Materiais Civis",
+   "valor": 215.78,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.01",
+   "conta": "Salários e Ordenados",
+   "valor": 6595.48,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.04",
+   "conta": "13º Salário",
+   "valor": 2961.37,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.05",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 514.38,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.09",
+   "conta": "Pedágio/Estacionamento",
+   "valor": 60.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.13",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 594.98,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.01",
+   "conta": "INSS Funcionários",
+   "valor": 4948.03,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "grupo": "Encargos INSS e FGTS",
+   "codigo": "2.04.02.03",
+   "conta": "FGTS",
+   "valor": 728.36,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "grupo": "Materiais",
+   "codigo": "2.01.01.01",
+   "conta": "Materiais Civis",
+   "valor": 214.58,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.01",
+   "conta": "Salários e Ordenados",
+   "valor": 6353.19,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "grupo": "Mão de obra",
+   "codigo": "2.01.03.04",
+   "conta": "13º Salário",
+   "valor": 7686.48,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.05",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 1810.88,
+   "estimado": 0.0
   }
  ],
  "siengeGrupos": {
@@ -3885,7 +4720,8 @@
   "2.01.04": "OUTROS GASTOS COM MÃO DE OBRA PRÓPRIA",
   "2.01.05": "VEICULOS,EQUIPAMENTOS E MAQUINAS",
   "2.01.10": "ADMINISTRAÇÃO",
-  "2.04.02": "TRIBUTOS E ENCARGOS DE FOLHA DE PGTO"
+  "2.04.02": "TRIBUTOS E ENCARGOS DE FOLHA DE PGTO",
+  "2.01.07": "DESPESAS COM VIAGENS"
  },
  "manutencao": [
   {
@@ -4673,6 +5509,174 @@
    "valor": 1928.35
   },
   {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 3997.47
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1460.2
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 3989.53
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 2363.8
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1454.11
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 1035.57
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 571.8
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1918.66
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "origem": "ALP",
+   "conta": "IPVA/Licenciamento",
+   "valor": 1030.7
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 2771.91
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 170.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1931.82
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "ALP",
+   "conta": "IPVA/Licenciamento",
+   "valor": 1030.7
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 2676.13
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 571.8
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1916.06
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "ALP",
+   "conta": "IPVA/Licenciamento",
+   "valor": 1030.7
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 5139.89
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 571.26
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1929.33
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "origem": "ALP",
+   "conta": "IPVA/Licenciamento",
+   "valor": 1030.7
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 282.75
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 562.49
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1933.05
+  },
+  {
    "mes": "2026-07",
    "placa": "JCF7A22",
    "origem": "G1",
@@ -5378,6 +6382,139 @@
    "origem": "G1",
    "conta": "Serviços de Lavagem",
    "valor": 300.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "origem": "G1",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 511.88
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "origem": "G1",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 5741.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "origem": "G1",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 2597.09
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "origem": "G1",
+   "conta": "Serviços de Manutenção - Equip,Veiculos e Maquinas",
+   "valor": 1625.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "origem": "G1",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 465.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "origem": "G1",
+   "conta": "Serviços de Lavagem",
+   "valor": 850.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "origem": "G1",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 1520.95
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "origem": "G1",
+   "conta": "Serviços de Manutenção - Equip,Veiculos e Maquinas",
+   "valor": 85.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "origem": "G1",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 5255.01
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "origem": "G1",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 1751.88
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG8H84",
+   "origem": "G1",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 1542.49
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "origem": "G1",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 21.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI0H92",
+   "origem": "G1",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 520.04
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "G1",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 1336.88
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "G1",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 512.46
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "G1",
+   "conta": "Serviços de Lavagem",
+   "valor": 300.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "G1",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 514.38
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "G1",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 594.98
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "origem": "G1",
+   "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
+   "valor": 1810.88
   }
  ],
  "comparativo": [
@@ -9056,7 +10193,7 @@
  },
  "conferencias": [
   {
-   "descricao": "Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18)",
+   "descricao": "Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 | nov 531.336,04)",
    "ok": true
   },
   {
@@ -9068,7 +10205,7 @@
    "ok": true
   },
   {
-   "descricao": "Sienge: soma das contas filhas = total de saídas do PDF (24 blocos, tolerância R$ 0,02)",
+   "descricao": "Sienge: soma das contas filhas = total de saídas do PDF (32 blocos, 8 por mês, tolerância R$ 0,02)",
    "ok": true
   },
   {
@@ -9076,7 +10213,7 @@
    "ok": true
   },
   {
-   "descricao": "Despesas G1 por mês = Jul 162.948,05 | Ago 155.448,05 | Set 140.612,98 | Out 173.034,29",
+   "descricao": "Despesas G1 por mês = Jul 162.948,05 | Ago 155.448,05 | Set 140.612,98 | Out 173.034,29 | Nov 148.004,37",
    "ok": true
   },
   {

@@ -1,6 +1,7 @@
 import {
   dataset,
   faturamentoDespesasMensal,
+  LABEL_INVESTIMENTO,
   marcaEstimado,
   monthlySeries,
   resultTotals,
@@ -54,7 +55,14 @@ function toSegments(steps: WaterfallStep[]): Segment[] {
     }
     const low = Math.min(from, to);
     const high = Math.max(from, to);
-    const color = step.kind === 'delta' ? (step.value >= 0 ? colors.gain : colors.loss) : colors.brand;
+    const color =
+      step.label === LABEL_INVESTIMENTO
+        ? colors.investimento
+        : step.kind === 'delta'
+          ? step.value >= 0
+            ? colors.gain
+            : colors.loss
+          : colors.brand;
     return {
       posBase: Math.max(0, low),
       pos: Math.max(0, high) - Math.max(0, low),
@@ -138,12 +146,19 @@ export function overviewPage(ctx: PageContext): HTMLElement[] {
     kpi({ label: 'Faturamento', value: formatBRL(t.faturamento), sub: `${formatInt(t.fretes)} fretes${t.pesoKg === null ? '' : ` · ${formatInt(t.pesoKg / 1000)} t`}` }),
     kpi({ label: 'Contrato', value: formatBRL(t.despesaAlp), sub: `${pctFrete(t.despesaAlp)} do frete` }),
     kpi({ label: 'Combustível', value: formatBRL(t.combustivel), sub: `${pctFrete(t.combustivel)} do frete` }),
-    kpi({ label: 'Parcela', value: formatBRL(t.parcela), sub: 'descontada no acerto' }),
     kpi({ label: 'Manutenção/IPVA/seguro', value: formatBRL(t.manutencaoAlp), sub: 'acerto ALP' }),
     kpi({ label: 'Livre G1', value: formatBRL(t.livreG1), sub: `margem ${formatPct(t.margemPct)} do frete` }),
     kpi({
+      label: 'Resultado operacional',
+      value: rt ? formatBRL(rt.resultadoOperacional) : '—',
+      sub: 'antes da parcela',
+      tone: rt && rt.resultadoOperacional < 0 ? 'loss' : 'neutral',
+    }),
+    kpi({ label: 'Investimento em caminhões', value: formatBRL(t.parcela), sub: 'parcela dos caminhões' }),
+    kpi({
       label: 'Resultado G1',
       value: rt ? formatBRL(rt.resultadoG1) : '—',
+      sub: 'depois do investimento',
       tone: rt && rt.resultadoG1 < 0 ? 'loss' : 'neutral',
     }),
   ]);
@@ -151,11 +166,11 @@ export function overviewPage(ctx: PageContext): HTMLElement[] {
   const { steps } = waterfallSteps(rows);
   const wf = chartCard(
     {
-      title: 'Do frete ao Livre G1 e ao Resultado G1',
+      title: 'Do frete ao resultado operacional, ao investimento e ao Resultado G1',
       height: 360,
       span: 12,
       option: waterfallOption(steps),
-      ariaLabel: `Cascata do frete de ${formatBRL(steps[0]?.value ?? 0)} até o Livre G1.`,
+      ariaLabel: `Cascata do frete de ${formatBRL(steps[0]?.value ?? 0)} até o resultado, com a parcela dos caminhões separada como investimento.`,
     },
     ctx.pending,
   );
@@ -212,7 +227,7 @@ export function overviewPage(ctx: PageContext): HTMLElement[] {
           },
         ],
       },
-      ariaLabel: 'Faturamento e quantidade de fretes por mês, de julho a outubro.',
+      ariaLabel: 'Faturamento e quantidade de fretes por mês, de julho a novembro.',
     },
     ctx.pending,
   );
@@ -292,10 +307,11 @@ ${formatPct((p.percent ?? 0) / 100)}`,
         series: [
           { name: 'Frete', type: 'bar', barMaxWidth: 48, itemStyle: { color: colors.neutralSoft }, data: series.map((s) => s.faturamento) },
           { name: 'Livre G1', type: 'line', symbolSize: 8, lineStyle: { width: 3 }, itemStyle: { color: colors.brand }, data: series.map((s) => s.livreG1) },
+          { name: 'Resultado operacional', type: 'line', symbolSize: 8, lineStyle: { width: 3 }, itemStyle: { color: colors.gain }, data: series.map((s) => s.resultadoOperacional) },
           { name: 'Resultado G1', type: 'line', symbolSize: 8, lineStyle: { width: 3, type: 'dashed' }, itemStyle: { color: colors.loss }, data: series.map((s) => s.resultadoG1) },
         ],
       },
-      ariaLabel: 'Evolução mensal de frete, Livre G1 e Resultado G1 de julho a outubro.',
+      ariaLabel: 'Evolução mensal de frete, Livre G1, resultado operacional e Resultado G1 de julho a novembro.',
     },
     ctx.pending,
   );
@@ -321,11 +337,12 @@ ${formatPct((p.percent ?? 0) / 100)}`,
       { header: 'Frete', numeric: true, cell: (r) => formatBRL(r.t.faturamento) },
       { header: 'Contrato', numeric: true, cell: (r) => formatBRL(r.t.despesaAlp) },
       { header: 'Combustível', numeric: true, cell: (r) => formatBRL(r.t.combustivel) },
-      { header: 'Parcela', numeric: true, cell: (r) => formatBRL(r.t.parcela) },
       { header: 'Manut. ALP', numeric: true, cell: (r) => formatBRL(r.t.manutencaoAlp) },
       { header: 'Livre G1', numeric: true, cell: (r) => formatBRL(r.t.livreG1) },
       { header: 'Margem', numeric: true, cell: (r) => formatPct(r.t.margemPct) },
       { header: 'Custos G1', numeric: true, cell: (r) => (r.temSienge ? `${formatBRL(r.sienge)}${r.estimado ? '*' : ''}` : '—') },
+      { header: 'Resultado operacional', numeric: true, cell: (r) => (r.rt ? `${formatBRL(r.rt.resultadoOperacional)}${r.estimado ? '*' : ''}` : '—') },
+      { header: 'Investimento (parcela)', numeric: true, cell: (r) => formatBRL(r.t.parcela) },
       { header: 'Resultado G1', numeric: true, cell: (r) => (r.rt ? `${formatBRL(r.rt.resultadoG1)}${r.estimado ? '*' : ''}` : '—') },
       { header: 'Margem G1 líquida', numeric: true, cell: (r) => (r.rt && r.t.faturamento ? `${formatPct(r.rt.resultadoG1 / r.t.faturamento)}${r.estimado ? '*' : ''}` : '—') },
     ],
@@ -338,7 +355,7 @@ ${formatPct((p.percent ?? 0) / 100)}`,
   const totalGeralDesp = [...totalPorParte.values()].reduce((a, b) => a + b, 0);
   const despChart = chartCard(
     {
-      title: 'Despesas por mês',
+      title: 'Despesas e investimento por mês',
       height: 400,
       span: 12,
       option: {
@@ -359,7 +376,7 @@ ${formatPct((p.percent ?? 0) / 100)}`,
             const linhas = m.partes
               .filter((x) => x.valor !== 0)
               .map((x) => `${x.nome}: ${formatBRL(x.valor)} (${formatPct(m.totalDespesas ? x.valor / m.totalDespesas : 0)})`);
-            return `<b>${formatMonthLong(m.mes)}</b><br/>${linhas.join('<br/>')}<br/>Total das despesas: <b>${formatBRL(m.totalDespesas)}</b>`;
+            return `<b>${formatMonthLong(m.mes)}</b><br/>${linhas.join('<br/>')}<br/>Despesas operacionais: <b>${formatBRL(m.totalOperacional)}</b><br/>Investimento (parcela): <b>${formatBRL(m.investimento)}</b><br/>Total: <b>${formatBRL(m.totalDespesas)}</b>`;
           },
         },
         xAxis: categoryAxis(fd.map((m) => `${formatMonth(m.mes)}${marcaEstimado(m.mes)}`)),
@@ -373,7 +390,7 @@ ${formatPct((p.percent ?? 0) / 100)}`,
           data: fd.map((m) => m.partes[i]?.valor ?? 0),
         })),
       },
-      ariaLabel: 'Despesas por mês divididas em contrato, combustível, parcela, manutenção, grupos do Sienge e outras, com o percentual de cada parte na legenda.',
+      ariaLabel: 'Despesas por mês divididas em contrato, combustível, manutenção, grupos do Sienge e outras, mais o investimento na parcela dos caminhões, com o percentual de cada parte na legenda.',
     },
     ctx.pending,
   );

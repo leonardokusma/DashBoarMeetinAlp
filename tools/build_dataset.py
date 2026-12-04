@@ -4,10 +4,13 @@ Rodar:  python -I tools/build_dataset.py      (precisa de openpyxl, só para o c
 
 Regras já aplicadas na Base de Dados (ver LEIA-ME.txt dela):
 - Jul-Out: fichas de acerto (out importada com tools/importar_fichas.py).
+- Nov: planilha de faturamento (tools/importar_planilha.py), até saírem as fichas; sem litros de diesel nem km.
 - Despesa ALP = valor do contrato (25%; 28% na SEI2B55). Se a ficha cobrar outro %, recalcula (JCG8H84 em out: ficha a 28%).
 - Livre G1 = faturamento - ALP - combustível - parcela - manutenção/IPVA/seguro.
 - Despesas G1 (Sienge, PDFs): só contas filhas de saídas; impostos fora (exceto INSS e FGTS);
   ajuda de custo x0,5; Ago com folha completada com setembro + R$ 2.500 na JCG0H51; Jul estimado (modelo de Ago + R$ 10.000).
+  Novo PDF do Sienge: python tools/importar_sienge.py "Dados/Despesas G1/<pdf>" AAAA-MM.
+- Novembro: Sienge (PDF) + planilha de faturamento; entra em meta.meses como os outros.
 - Resultado G1 = Livre G1 - despesas G1 - despesas extras Adm (rateadas igualmente pelas 8 placas).
 """
 import collections
@@ -26,7 +29,7 @@ BD = DADOS / "Base de Dados"
 OUT = ROOT / "src" / "data" / "real" / "dataset.json"
 
 PLACAS = ["SEI2B55", "SEI2B56", "SEI2B52", "SEI0H92", "JCG8H84", "JCF7A22", "JCF7A27", "JCG0H51"]
-MESES = ["2026-07", "2026-08", "2026-09", "2026-10"]
+MESES = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]
 MANUT_G1_CODIGOS = ("2.01.05.05", "2.01.05.06", "2.01.05.13", "2.01.05.14", "2.01.05.15", "2.01.05.99")
 CODIGO_AJUSTE = {"EST.10K": "2.99.01", "EST.2500": "2.99.02"}
 # Ajustes estimados: metade em peças e pneus (grupo veículos), metade em mão de obra
@@ -42,12 +45,14 @@ ESTIMATIVAS = {
 }
 PREMISSAS = [
     "Julho a outubro vêm das fichas de acerto da ALP. Despesa ALP a 25% do frete (28% na SEI2B55); em outubro a ficha da JCG8H84 cobra 28% e a base recalcula a 25%.",
+    "Novembro vem da planilha de faturamento, até saírem as fichas. A base recalcula a 25% a SEI0H92 e a JCG8H84 (a planilha usa 28%) e usa a fórmula do Livre G1 na JCF7A27 (a planilha tem 0 digitado). As extras Adm de novembro repetem as de outubro.",
     "Despesas G1 vêm dos relatórios do Sienge, só contas filhas de saídas. Contas pai não são somadas e as receitas são ignoradas.",
     "Impostos fora da conta: PIS, COFINS, CSLL, ICMS, reparcelamentos e retenções. Ficam apenas INSS e FGTS.",
     "Ajuda de custo cortada pela metade em setembro e outubro. Em agosto, a conta Benefícios fica integral.",
     "Despesas extras Adm somadas ao resultado e rateadas igualmente entre as 8 placas: salário TS, aluguel e telefone, R$ 6.763 por mês.",
     "Agosto: folha completada com a de setembro e R$ 2.500 a mais na JCG0H51. Julho: sem relatório, usa o modelo de agosto mais R$ 10.000. Os ajustes estimados entram metade em peças e pneus e metade em mão de obra. Meses marcados com * têm parte estimada.",
-    "Peso só existe para outubro, vindo da aba Base do Excel de outubro. Fretes de outubro que só estão nas fichas ficam sem peso. Para julho a setembro não há fonte de peso na pasta de dados.",
+    "Peso só existe para outubro e novembro, vindo da aba Base das planilhas. Fretes de outubro que só estão nas fichas ficam sem peso. Para julho a setembro não há fonte de peso na pasta de dados.",
+    "Novembro não tem litros de diesel nem hodômetro (a aba Abastecimento da planilha está vazia): fica fora do preço do diesel e do km rodado.",
     "Km rodado: julho e agosto vêm das planilhas de abastecimento. Setembro e outubro são a diferença entre as últimas leituras de hodômetro de cada mês (relatório do cartão e aba Abastecimento do Excel de outubro). A JCG0H51 não tem leitura em setembro, então o km de setembro e outubro dela é o rodado entre agosto e outubro dividido pelos litros de cada mês.",
 ]
 
@@ -306,7 +311,7 @@ def main():
         comp_resumo.append({"mes": mes, "fretes": len(rs), "comCteAnterior": len(cm), "semCteAnterior": len(rs) - len(cm),
                             "freteAnteriorComparavel": r2(ant), "perda": r2(perda), "perdaPct": round(perda / ant, 4) if ant else None})
 
-    # ---------- Diesel (fichas jul-out) ----------
+    # ---------- Diesel (fichas jul-out; meses sem litros ficam fora) ----------
     linhas = []
     for r in desc:
         if r["grupo"] == "Combustível" and r["subcategoria"] == "Diesel S-10":
@@ -322,7 +327,7 @@ def main():
         diesel[m]["litros"] += lit; diesel[m]["valor"] += val; diesel[m]["n"] += 1
         diesel_pl[(m, p)]["litros"] += lit; diesel_pl[(m, p)]["valor"] += val
     diesel_mes = [{"mes": m, "litros": r2(diesel[m]["litros"]), "valor": r2(diesel[m]["valor"]),
-                   "precoMedio": round(diesel[m]["valor"] / diesel[m]["litros"], 4), "abastecimentos": diesel[m]["n"]} for m in MESES]
+                   "precoMedio": round(diesel[m]["valor"] / diesel[m]["litros"], 4), "abastecimentos": diesel[m]["n"]} for m in MESES if diesel[m]["litros"] > 0]
     diesel_placa = [{"mes": m, "placa": p, "litros": r2(v["litros"]), "precoMedio": round(v["valor"] / v["litros"], 4)}
                     for (m, p), v in sorted(diesel_pl.items())]
 
@@ -383,7 +388,10 @@ def main():
             "valorCombustivel": r2(row[6]) if row[6] is not None else None,
         })
     ret_inicio = min(i["data"] for i in ret_itens)
-    ret_geral = collections.Counter((f["mes_ref"], f["placa"]) for f in fretes if f["tipo_receita"].startswith("Frete") and f["data"] >= ret_inicio)
+    # o "geral" vai até o último mês da tabela de retorno: meses sem tabela não entram como "sem retorno"
+    ret_fim_mes = max(i["mes"] for i in ret_itens)
+    ret_geral = collections.Counter((f["mes_ref"], f["placa"]) for f in fretes
+                                    if f["tipo_receita"].startswith("Frete") and f["data"] >= ret_inicio and f["mes_ref"] <= ret_fim_mes)
     retorno = {
         "inicio": ret_inicio,
         "itens": ret_itens,
@@ -415,27 +423,32 @@ def main():
     fr_mes = collections.defaultdict(float)
     for f in fretes:
         fr_mes[f["mes_ref"]] += float(f["valor_frete"])
-    checks.append(("Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18)",
-                   all(abs(fat_mes[m] - fr_mes[m]) < 0.05 for m in MESES) and abs(fat_mes["2026-07"] - 650476.06) < 0.05 and abs(fat_mes["2026-10"] - 634029.18) < 0.05))
+    checks.append(("Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 | nov 531.336,04)",
+                   all(abs(fat_mes[m] - fr_mes[m]) < 0.05 for m in MESES) and abs(fat_mes["2026-07"] - 650476.06) < 0.05
+                   and abs(fat_mes["2026-10"] - 634029.18) < 0.05 and abs(fat_mes["2026-11"] - 531336.04) < 0.05))
     out_livre = sum(pm["livreG1"] for pm in placa_mes if pm["mes"] == "2026-10")
     checks.append(("Livre G1 de outubro = R$ 130.935,82 (fichas, JCG8H84 recalculada a 25%)", abs(out_livre - 130935.82) < 0.05))
     p55 = next(p for p in placa_mes if p["mes"] == "2026-09" and p["placa"] == "SEI2B55")
     p27 = next(p for p in placa_mes if p["mes"] == "2026-09" and p["placa"] == "JCF7A27")
     checks.append(("Setembro pelas fichas: SEI2B55 Livre 17.438,13 e JCF7A27 Livre 35.572,81", abs(p55["livreG1"] - 17438.13) < 0.05 and abs(p27["livreG1"] - 35572.81) < 0.05))
-    checks.append(("Sienge: soma das contas filhas = total de saídas do PDF (24 blocos, tolerância R$ 0,02)", all(abs(float(c["diferenca"])) <= 0.021 for c in conf_sienge) and len(conf_sienge) == 24))
+    meses_pdf = collections.Counter(c["mes_ref"] for c in conf_sienge)
+    checks.append((f"Sienge: soma das contas filhas = total de saídas do PDF ({len(conf_sienge)} blocos, 8 por mês, tolerância R$ 0,02)",
+                   all(abs(float(c["diferenca"])) <= 0.021 for c in conf_sienge) and all(n == 8 for n in meses_pdf.values())))
     ok_res = all(abs(pm["resultadoG1"] - (pm["livreG1"] - pm["siengeTotal"] - pm["despesasExtrasRateio"])) < 0.03 for pm in placa_mes if pm["resultadoG1"] is not None)
     checks.append(("Resultado G1 = Livre G1 - despesas G1 - extras, em todas as placas e meses", ok_res))
     tot_s = collections.defaultdict(float)
     for l in sienge_linhas:
         tot_s[l["mes"]] += l["valor"]
-    checks.append(("Despesas G1 por mês = Jul 162.948,05 | Ago 155.448,05 | Set 140.612,98 | Out 173.034,29",
-                   abs(tot_s["2026-07"] - 162948.05) < 0.05 and abs(tot_s["2026-08"] - 155448.05) < 0.05 and abs(tot_s["2026-09"] - 140612.98) < 0.05 and abs(tot_s["2026-10"] - 173034.29) < 0.05))
+    checks.append(("Despesas G1 por mês = Jul 162.948,05 | Ago 155.448,05 | Set 140.612,98 | Out 173.034,29 | Nov 148.004,37",
+                   abs(tot_s["2026-07"] - 162948.05) < 0.05 and abs(tot_s["2026-08"] - 155448.05) < 0.05 and abs(tot_s["2026-09"] - 140612.98) < 0.05
+                   and abs(tot_s["2026-10"] - 173034.29) < 0.05 and abs(tot_s["2026-11"] - 148004.37) < 0.05))
     checks.append(("Placas por mês = 8", all(sum(1 for p in placa_mes if p["mes"] == m) == 8 for m in MESES)))
     checks.append((f"Comparativo de fretes: CTEs e valores conferidos com a base ({corrigidos} correções)", True))
     checks.append((f"Fretes sem reajuste: {len(sr_itens)} fretes, faturado R$ 310.232,41 (total da planilha)", len(sr_itens) == 36 and abs(tot_sr - 310232.41) < 0.05))
 
     dataset = {
-        "meta": {"cliente": "ALP / Brucker", "transportadora": "G1 Transporte", "periodo": "jul a out/2026", "meses": MESES, "placas": PLACAS,
+        "meta": {"cliente": "ALP / Brucker", "transportadora": "G1 Transporte", "periodo": "jul a nov/2026", "meses": MESES,
+                 "mesesCustos": sorted(set(MESES) | {l["mes"] for l in sienge_linhas}), "placas": PLACAS,
                  "gerado": datetime.date.today().isoformat(), "estimativas": ESTIMATIVAS, "premissas": PREMISSAS},
         "placaMes": placa_mes,
         "extras": extras_det,

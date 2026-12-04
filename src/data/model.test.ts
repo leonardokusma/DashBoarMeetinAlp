@@ -34,6 +34,21 @@ describe('receita (valores de referência do guia)', () => {
     expect(near(f('2026-08'), 762758.53)).toBe(true);
     expect(near(f('2026-09'), 605630.37)).toBe(true);
     expect(near(f('2026-10'), 634029.18)).toBe(true);
+    expect(near(f('2026-11'), 531336.04)).toBe(true);
+  });
+
+  it('novembro pela planilha: 79 fretes (CT-e 9109 abaixo do TOTAL entra), contrato a 25% e Livre G1 pela fórmula', () => {
+    const nov = selectPlacaMes({ mes: '2026-11', placa: ALL_PLATES });
+    const t = totalsOf(nov);
+    expect(t.fretes).toBe(79);
+    expect(near(t.livreG1, 60116.2)).toBe(true);
+    const p = (placa: string) => nov.find((r) => r.placa === placa)!;
+    expect(near(p('SEI0H92').despesaAlp, 17642.44)).toBe(true);
+    expect(near(p('JCG8H84').despesaAlp, 15267.0)).toBe(true);
+    expect(near(p('SEI2B55').despesaAlp, 20062.33)).toBe(true);
+    expect(p('JCF7A27').fretes).toBe(5);
+    expect(near(p('JCF7A27').livreG1, -17534.05)).toBe(true);
+    expect(dataset.dieselMes.some((d) => d.mes === '2026-11')).toBe(false);
   });
 
   it('8 placas em cada mês', () => {
@@ -65,9 +80,9 @@ describe('Livre G1 e Resultado G1', () => {
     expect(near(b.livreG1, 35572.81)).toBe(true);
   });
 
-  it('Resultado G1 existe nos quatro meses; jul e ago têm parte estimada', () => {
+  it('Resultado G1 existe em todos os meses; jul e ago têm parte estimada', () => {
     const rt = resultTotals(selectPlacaMes(all))!;
-    expect(rt.meses).toEqual(['2026-07', '2026-08', '2026-09', '2026-10']);
+    expect(rt.meses).toEqual(['2026-07', '2026-08', '2026-09', '2026-10', '2026-11']);
     expect(rt.mesesEstimados).toEqual(['2026-07', '2026-08']);
     expect(rt.estimado).toBeGreaterThan(0);
     const set = resultTotals(selectPlacaMes({ mes: '2026-09', placa: ALL_PLATES }))!;
@@ -80,6 +95,7 @@ describe('Livre G1 e Resultado G1', () => {
     expect(near(r('2026-08'), 100194.36, 0.1)).toBe(true);
     expect(near(r('2026-09'), 5922.53, 0.1)).toBe(true);
     expect(near(r('2026-10'), -48861.51, 0.1)).toBe(true);
+    expect(near(r('2026-11'), -94651.21, 0.1)).toBe(true);
   });
 
   it('Resultado G1 = Livre G1 - Sienge - extras (Set)', () => {
@@ -89,15 +105,31 @@ describe('Livre G1 e Resultado G1', () => {
     expect(near(rt.resultadoG1, rt.livreG1 - rt.sienge - rt.extras, 0.01)).toBe(true);
   });
 
-  it('cascata fecha: frete - descontos = Livre G1 = ... = Resultado G1', () => {
+  it('cascata fecha: frete - despesas = Resultado operacional; - investimento = Resultado G1', () => {
     const { steps, withResult } = waterfallSteps(selectPlacaMes(all));
     expect(withResult).toBe(true);
-    const livre = steps.find((s) => s.label === 'Livre G1')!;
-    const antes = steps.slice(0, 5).reduce((a, s) => a + s.value, 0);
-    expect(near(antes, livre.value, 0.01)).toBe(true);
+    const rt = resultTotals(selectPlacaMes(all))!;
+    const opIdx = steps.findIndex((s) => s.label === 'Resultado operacional');
+    const op = steps[opIdx]!;
+    const antes = steps.slice(0, opIdx).reduce((a, s) => a + s.value, 0);
+    expect(near(antes, op.value, 0.01)).toBe(true);
+    expect(near(op.value, rt.resultadoOperacional, 0.01)).toBe(true);
+    const inv = steps[opIdx + 1]!;
+    expect(inv.label).toBe('Investimento (parcela)');
+    expect(near(-inv.value, totalsOf(selectPlacaMes(all)).parcela, 0.01)).toBe(true);
     const fim = steps[steps.length - 1]!;
-    const soma = livre.value + steps[6]!.value + steps[7]!.value;
-    expect(near(soma, fim.value, 0.01)).toBe(true);
+    expect(fim.label).toBe('Resultado G1');
+    expect(near(op.value + inv.value, fim.value, 0.01)).toBe(true);
+    expect(near(fim.value, rt.resultadoG1, 0.01)).toBe(true);
+  });
+
+  it('parcela fora das despesas operacionais: Resultado operacional = Resultado G1 + parcela', () => {
+    for (const mes of dataset.meta.meses) {
+      const rows = selectPlacaMes({ mes, placa: ALL_PLATES });
+      const rt = resultTotals(rows)!;
+      expect(near(rt.investimento, totalsOf(rows).parcela, 0.01)).toBe(true);
+      expect(near(rt.resultadoOperacional, rt.resultadoG1 + rt.investimento, 0.01)).toBe(true);
+    }
   });
 });
 
@@ -140,13 +172,17 @@ describe('diesel', () => {
 });
 
 describe('manutenção ALP + G1', () => {
-  it('soma por mês e Julho sem parte G1', () => {
+  it('ALP e G1 em todos os meses', () => {
     const m = manutencaoMensal(all);
-    expect(m).toHaveLength(4);
+    expect(m.map((x) => x.mes)).toEqual(['2026-07', '2026-08', '2026-09', '2026-10', '2026-11']);
     for (const x of m) {
       expect(x.g1).not.toBeNull();
       expect(x.alp).toBeGreaterThan(0);
     }
+    const nov = m[4]!;
+    expect(near(nov.alp!, 41370.43)).toBe(true);
+    // peças 10.064,94 + serviços 1.710 + pneus 14.630,98 + lavagem 1.150 (pedágio fica fora)
+    expect(near(nov.g1!, 27555.92)).toBe(true);
   });
 });
 
@@ -179,12 +215,21 @@ describe('árvore do Sienge (só as filhas somam)', () => {
     expect(near(total.porMes['2026-08']!, 155448.05)).toBe(true);
     expect(near(total.porMes['2026-09']!, 140612.98)).toBe(true);
     expect(near(total.porMes['2026-10']!, 173034.29)).toBe(true);
+    expect(near(total.porMes['2026-11']!, 148004.37)).toBe(true);
   });
 
   it('total da árvore = Sienge usado no Resultado G1', () => {
     const { total } = siengeArvore(all);
     const rt = resultTotals(selectPlacaMes(all))!;
     expect(near(total.noFiltro, rt.sienge, 0.01)).toBe(true);
+  });
+
+  it('novembro: 13º salário integral e impostos fora (só INSS e FGTS ficam)', () => {
+    const nov = dataset.sienge.filter((s) => s.mes === '2026-11');
+    const decimo = nov.filter((s) => s.codigo === '2.01.03.04').reduce((a, s) => a + s.valor, 0);
+    expect(near(decimo, 26096.51)).toBe(true);
+    expect(nov.some((s) => s.codigo.startsWith('2.04.01'))).toBe(false);
+    expect(new Set(nov.map((s) => s.placa)).size).toBe(8);
   });
 
   it('filtro de placa reduz o total', () => {
@@ -217,15 +262,17 @@ describe('faturamento e despesas particionadas', () => {
     for (const m of faturamentoDespesasMensal(ALL_PLATES)) {
       const rt = resultTotals(selectPlacaMes({ mes: m.mes, placa: ALL_PLATES }))!;
       expect(near(m.saldo, rt.resultadoG1, 0.1)).toBe(true);
+      expect(near(m.saldoOperacional, rt.resultadoOperacional, 0.1)).toBe(true);
       expect(near(m.partes.reduce((a, p) => a + p.valor, 0), m.totalDespesas, 0.001)).toBe(true);
+      expect(m.partes.filter((p) => p.lado === 'investimento').map((p) => p.nome)).toEqual(['Investimento (parcela)']);
     }
   });
 });
 
 describe('km rodado e gasto mensal', () => {
-  it('gasto e km nos quatro meses', () => {
+  it('gasto em todos os meses; km de jul a out (novembro sem hodômetro)', () => {
     const k = kmGastoMensal(ALL_PLATES);
-    expect(k.map((x) => x.km !== null)).toEqual([true, true, true, true]);
+    expect(k.map((x) => x.km !== null)).toEqual([true, true, true, true, false]);
     for (const x of k) expect(x.gasto).toBeGreaterThan(0);
     expect(k[0]!.reaisPorKm).toBeGreaterThan(0);
   });
@@ -238,6 +285,8 @@ describe('despesas operacionais', () => {
     const rt = resultTotals(selectPlacaMes(all))!;
     const manut = totalsOf(selectPlacaMes(all)).manutencaoAlp;
     expect(near(total, manut + rt.sienge + rt.extras, 0.5)).toBe(true);
+    const soNov = despesasOperacionais({ mes: '2026-11', placa: ALL_PLATES });
+    expect(near(soNov.reduce((a, d) => a + d.valor, 0), 41370.43 + 148004.37 + 6763, 0.05)).toBe(true);
     expect(itens.some((d) => d.origem === 'Extras' && /Sal/.test(d.conta))).toBe(true);
   });
 

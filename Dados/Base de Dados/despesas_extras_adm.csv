@@ -11,3 +11,6 @@
 10;2026-10;2026-10-05;Fixa (Adm);Aluguel;Aluguel Escritório;2563.0;DespesaasExtras.xlsx
 11;2026-10;2026-10-05;Fixa (Adm);Conta  Telefone;Vivo;1200.0;DespesaasExtras.xlsx
 12;2026-10;2026-10-05;Fixa (Adm);Salário;Salario Ts;3000.0;DespesaasExtras.xlsx
+13;2026-11;2026-11-05;Fixa (Adm);Aluguel;Aluguel Escritório;2563.0;Repetido de 2026-10 (sem lançamento do mês em DespesaasExtras.xlsx)
+14;2026-11;2026-11-05;Fixa (Adm);Conta  Telefone;Vivo;1200.0;Repetido de 2026-10 (sem lançamento do mês em DespesaasExtras.xlsx)
+15;2026-11;2026-11-05;Fixa (Adm);Salário;Salario Ts;3000.0;Repetido de 2026-10 (sem lançamento do mês em DespesaasExtras.xlsx)

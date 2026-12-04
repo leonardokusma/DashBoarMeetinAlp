@@ -135,3 +135,35 @@
 2026-10;SEI2B56;Débito líquido de créditos;47262.09;47262.09;0.0;OK;
 2026-10;SEI2B56;Líquido a receber;13778.19;13778.19;0.0;OK;
 2026-10;SEI2B56;Faturamento base anterior (Excel);81387.05;81387.06;0.01;DIVERGE;"Ficha manda; ver obs em fretes.csv"
+2026-11;SEI2B55;Total frete;71651.18;71651.18;-0.0;OK;
+2026-11;SEI2B55;Quantidade de fretes;10.0;10.0;0.0;OK;
+2026-11;SEI2B55;Contrato (% Alp);20062.33;20062.33;-0.0;OK;
+2026-11;SEI2B55;Livre G1;2971.91;2971.91;0.0;OK;
+2026-11;SEI2B56;Total frete;76871.8;76871.8;0.0;OK;
+2026-11;SEI2B56;Quantidade de fretes;10.0;10.0;0.0;OK;
+2026-11;SEI2B56;Contrato (% Alp);19217.95;19217.95;0.0;OK;
+2026-11;SEI2B56;Livre G1;15314.93;15314.93;-0.0;OK;
+2026-11;SEI2B52;Total frete;70730.43;70730.43;-0.0;OK;
+2026-11;SEI2B52;Quantidade de fretes;11.0;11.0;0.0;OK;
+2026-11;SEI2B52;Contrato (% Alp);17682.61;17682.61;0.0;OK;
+2026-11;SEI2B52;Livre G1;13396.2;13396.2;-0.0;OK;
+2026-11;SEI0H92;Total frete;70569.75;70569.75;0.0;OK;
+2026-11;SEI0H92;Quantidade de fretes;10.0;10.0;0.0;OK;
+2026-11;SEI0H92;Contrato (% Alp);20000.16;17642.44;-2357.72;RECALCULADO;"Planilha usa 28% do frete; base usa 25% do contrato"
+2026-11;SEI0H92;Livre G1;5712.74;8070.46;2357.72;RECALCULADO;Reflete o contrato recalculado
+2026-11;JCG8H84;Total frete;61068.01;61068.01;0.0;OK;
+2026-11;JCG8H84;Quantidade de fretes;9.0;9.0;0.0;OK;
+2026-11;JCG8H84;Contrato (% Alp);17099.04;15267.0;-1832.04;RECALCULADO;"Planilha usa 28% do frete; base usa 25% do contrato"
+2026-11;JCG8H84;Livre G1;4541.97;6374.01;1832.04;RECALCULADO;Reflete o contrato recalculado
+2026-11;JCF7A22;Total frete;74791.03;74791.03;0.0;OK;
+2026-11;JCF7A22;Quantidade de fretes;13.0;13.0;0.0;OK;
+2026-11;JCF7A22;Contrato (% Alp);18697.76;18697.76;0.0;OK;
+2026-11;JCF7A22;Livre G1;23607.12;23607.12;-0.0;OK;
+2026-11;JCF7A27;Total frete;35243.92;35243.92;0.0;OK;
+2026-11;JCF7A27;Quantidade de fretes;4.0;5.0;1.0;DIVERGE;Fretes da aba Base, inclusive abaixo do TOTAL
+2026-11;JCF7A27;Contrato (% Alp);8810.98;8810.98;0.0;OK;
+2026-11;JCF7A27;Livre G1;0.0;-17534.05;-17534.05;DIVERGE;"Planilha tem valor digitado; base usa a fórmula"
+2026-11;JCG0H51;Total frete;70409.92;70409.92;0.0;OK;
+2026-11;JCG0H51;Quantidade de fretes;11.0;11.0;0.0;OK;
+2026-11;JCG0H51;Contrato (% Alp);17602.48;17602.48;0.0;OK;
+2026-11;JCG0H51;Livre G1;7915.62;7915.62;-0.0;OK;

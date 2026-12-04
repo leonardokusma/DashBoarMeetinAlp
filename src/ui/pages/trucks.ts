@@ -94,6 +94,8 @@ export function trucksPage(ctx: PageContext): HTMLElement[] {
       { header: 'Combustível', numeric: true, cell: (r) => formatBRL(r.combustivel) },
       { header: 'Livre G1', numeric: true, cell: (r) => formatBRL(r.livreG1) },
       { header: 'Margem', numeric: true, cell: (r) => formatPct(r.margemPct) },
+      { header: 'Resultado operacional', numeric: true, cell: (r) => (r.resultadoOperacional === null ? '—' : formatBRL(r.resultadoOperacional)) },
+      { header: 'Investimento (parcela)', numeric: true, cell: (r) => formatBRL(r.parcela) },
       { header: 'Resultado G1', numeric: true, cell: (r) => (r.resultadoG1 === null ? '—' : formatBRL(r.resultadoG1)) },
       { header: 'Litros', numeric: true, cell: (r) => (r.litros === null ? '—' : formatInt(r.litros)) },
       { header: 'km/l', numeric: true, cell: (r) => (r.kmPorLitro === null ? '—' : formatDecimal2(r.kmPorLitro)) },

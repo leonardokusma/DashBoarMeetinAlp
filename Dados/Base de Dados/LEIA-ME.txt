@@ -1,4 +1,4 @@
-BASE DE DADOS G1 x ALP  -  jul a out/2026
+BASE DE DADOS G1 x ALP  -  jul a nov/2026
 Gerada em 02/11/2026. CSV com separador ";" , decimal com ponto, UTF-8 (com BOM, abre direto no Excel e no Power BI).
 
 TABELAS
@@ -14,7 +14,9 @@ resumo_mes_placa.csv             Mês x placa (extras Adm rateadas igualmente en
 dim_placa.csv                    Placas, fornecedor (BRUCKER TRANSPORTES LTDA) e % Alp do contrato (28% SEI2B55, 25% demais).
 conferencia.csv                  Confronto da base com os totais das fichas (e, em out, com o faturamento do Excel). status OK / DIVERGE / RECALCULADO + observação.
 
-DESPESAS G1 (SIENGE)  -  fonte: PDFs "Fluxo de Caixa por Plano de Contas" (ago, set, out; 8 placas; análise Comprometido)
+DESPESAS G1 (SIENGE)  -  fonte: PDFs "Fluxo de Caixa por Plano de Contas" (ago, set, out, nov; 8 placas; análise Comprometido)
+NOVEMBRO (04/12/2026): só despesas G1, do "Pdf gastos em novembro.pdf" (R$ 148.004,37; impostos fora R$ 13.622,46; 13º salário R$ 26.096,51 integral).
+  Importado com: python tools/importar_sienge.py "Dados/Despesas G1/<pdf>" AAAA-MM (substitui as linhas do mês) e depois tools/build_dataset.py.
 despesas_g1_sienge.csv           Só saídas (grupo 2) e só contas filhas (tipo R); contas pai (tipo T) ignoradas, sem somar pai + filha. Receitas (grupo 1) ignoradas.
                                  valor_relatorio = valor do PDF | fator | valor = valor usado (valor_relatorio x fator).
 Regras aplicadas: (1) impostos desconsiderados, mantidos só INSS e FGTS; (2) "Ajuda de custo colaboradores" (2.01.04.13) x 0,5; (3) despesas extras Adm somadas ao resultado.
@@ -31,6 +33,19 @@ CONFERÊNCIA (o que foi validado)
 - 32 fichas: fretes, subtotais de cada seção, contrato (% Alp), débito, crédito e líquido a receber batem ao centavo.
 - Faturamento por mês: jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 (fichas; o Excel de out dava 617.161,05).
 - Out importada das fichas com tools/importar_fichas.py 2026-10 (substitui as linhas do mês; rodar depois tools/build_dataset.py).
+
+NOVEMBRO - RECEITA E DESCONTOS ALP (04/12/2026)  -  fonte: "FaturamentoG1ALP-11_2026 - claudeversion.xlsx" (ainda sem fichas)
+  Importado com: python tools/importar_planilha.py "Dados/<planilha>.xlsx" 2026-11 (substitui as linhas do mês; quando saírem as fichas,
+  rodar tools/importar_fichas.py 2026-11, que substitui de novo). fonte = "Planilha nov/2026"; descontos_completos = "Não (planilha, a confirmar com a ficha)".
+  - 79 fretes, faturamento R$ 531.336,04 (soma da aba Base). O CT-e 9109 (JCF7A27, 21/11, R$ 8.202,29) está abaixo da linha TOTAL e entra;
+    a contagem da aba Faturamento por Placa dava 4 fretes na JCF7A27 (base 5). Linhas TOCO (R$ 5.800, Daniel Jose) ficam fora: não é placa da frota.
+  - Contrato recalculado a 25%: SEI0H92 (planilha R$ 20.000,16 digitado -> R$ 17.642,44) e JCG8H84 (planilha 28% R$ 17.099,04 -> R$ 15.267,00).
+  - JCF7A27: Livre G1 digitado 0 na planilha; base usa a fórmula = -R$ 17.534,05. Parcela R$ 20.000 (2 parcelas) como na planilha, a confirmar.
+  - Combustível e parcela = totais da aba Faturamento por Placa (1 linha por placa em descontos_alp.csv). Manutenção = itens da fórmula da célula,
+    categoria pelo histórico das fichas (mesma placa e valor); sem descrição na planilha.
+  - Aba Abastecimento vazia: novembro sem litros, preço do diesel e km. Peso (kg) vem da aba Base.
+  - Extras Adm de nov (R$ 6.763) repetidas de out: DespesaasExtras.xlsx só vai até out.
+  - Resultado G1 nov = Livre G1 R$ 60.116,20 - Sienge R$ 148.004,37 - extras R$ 6.763 = -R$ 94.651,17.
 
 PONTOS DE ATENÇÃO
 0. Ago/jul - despesas G1 parcialmente estimadas (ver ESTIMATIVAS). Em ago a conta Benefícios (R$ 25,7 mil) fica 100% (sem corte), como pedido.

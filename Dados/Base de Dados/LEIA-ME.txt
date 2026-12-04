@@ -37,15 +37,16 @@ CONFERÊNCIA (o que foi validado)
 NOVEMBRO - RECEITA E DESCONTOS ALP (04/12/2026)  -  fonte: "FaturamentoG1ALP-11_2026 - claudeversion.xlsx" (ainda sem fichas)
   Importado com: python tools/importar_planilha.py "Dados/<planilha>.xlsx" 2026-11 (substitui as linhas do mês; quando saírem as fichas,
   rodar tools/importar_fichas.py 2026-11, que substitui de novo). fonte = "Planilha nov/2026"; descontos_completos = "Não (planilha, a confirmar com a ficha)".
-  - 79 fretes, faturamento R$ 531.336,04 (soma da aba Base). O CT-e 9109 (JCF7A27, 21/11, R$ 8.202,29) está abaixo da linha TOTAL e entra;
-    a contagem da aba Faturamento por Placa dava 4 fretes na JCF7A27 (base 5). Linhas TOCO (R$ 5.800, Daniel Jose) ficam fora: não é placa da frota.
+  - 81 fretes, faturamento R$ 545.921,89 (soma da aba Base; planilha salva de novo em 04/12 com os CT-e 9089 e 39901 da JCF7A27).
+    O CT-e 9109 (JCF7A27, 21/11, R$ 8.202,29) está abaixo da linha TOTAL e entra; a aba Faturamento por Placa conta 6 fretes na JCF7A27 (base 7). Linhas TOCO (R$ 5.800, Daniel Jose) ficam fora: não é placa da frota.
   - Contrato recalculado a 25%: SEI0H92 (planilha R$ 20.000,16 digitado -> R$ 17.642,44) e JCG8H84 (planilha 28% R$ 17.099,04 -> R$ 15.267,00).
-  - JCF7A27: Livre G1 digitado 0 na planilha; base usa a fórmula = -R$ 17.534,05. Parcela R$ 20.000 (2 parcelas) como na planilha, a confirmar.
+  - JCF7A27: parcela R$ 10.000 (uma só, confirmado pelo usuário; a planilha lança R$ 20.000) - CORRECOES em tools/importar_planilha.py,
+    status CORRIGIDO em conferencia.csv. Livre G1 digitado 0 na planilha; base usa a fórmula = R$ 3.405,34.
   - Combustível e parcela = totais da aba Faturamento por Placa (1 linha por placa em descontos_alp.csv). Manutenção = itens da fórmula da célula,
     categoria pelo histórico das fichas (mesma placa e valor); sem descrição na planilha.
   - Aba Abastecimento vazia: novembro sem litros, preço do diesel e km. Peso (kg) vem da aba Base.
   - Extras Adm de nov (R$ 6.763) repetidas de out: DespesaasExtras.xlsx só vai até out.
-  - Resultado G1 nov = Livre G1 R$ 60.116,20 - Sienge R$ 148.004,37 - extras R$ 6.763 = -R$ 94.651,17.
+  - Investimento (parcelas) nov = R$ 80.000. Resultado G1 nov = Livre G1 R$ 81.055,59 - Sienge R$ 148.004,37 - extras R$ 6.763 = -R$ 73.711,78.
 
 PONTOS DE ATENÇÃO
 0. Ago/jul - despesas G1 parcialmente estimadas (ver ESTIMATIVAS). Em ago a conta Benefícios (R$ 25,7 mil) fica 100% (sem corte), como pedido.

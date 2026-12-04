@@ -159,10 +159,11 @@
 2026-11;JCF7A22;Quantidade de fretes;13.0;13.0;0.0;OK;
 2026-11;JCF7A22;Contrato (% Alp);18697.76;18697.76;0.0;OK;
 2026-11;JCF7A22;Livre G1;23607.12;23607.12;-0.0;OK;
-2026-11;JCF7A27;Total frete;35243.92;35243.92;0.0;OK;
-2026-11;JCF7A27;Quantidade de fretes;4.0;5.0;1.0;DIVERGE;Fretes da aba Base, inclusive abaixo do TOTAL
-2026-11;JCF7A27;Contrato (% Alp);8810.98;8810.98;0.0;OK;
-2026-11;JCF7A27;Livre G1;0.0;-17534.05;-17534.05;DIVERGE;"Planilha tem valor digitado; base usa a fórmula"
+2026-11;JCF7A27;Total frete;49829.77;49829.77;-0.0;OK;
+2026-11;JCF7A27;Quantidade de fretes;6.0;7.0;1.0;DIVERGE;Fretes da aba Base, inclusive abaixo do TOTAL
+2026-11;JCF7A27;Contrato (% Alp);12457.44;12457.44;-0.0;OK;
+2026-11;JCF7A27;Livre G1;0.0;3405.34;3405.34;DIVERGE;"Planilha tem valor digitado; base usa a fórmula"
+2026-11;JCF7A27;Parcela;20000.0;10000.0;-10000.0;CORRIGIDO;"Uma parcela só (confirmado pelo usuário em 04/12/2026); a planilha lança R$ 20.000"
 2026-11;JCG0H51;Total frete;70409.92;70409.92;0.0;OK;
 2026-11;JCG0H51;Quantidade de fretes;11.0;11.0;0.0;OK;
 2026-11;JCG0H51;Contrato (% Alp);17602.48;17602.48;0.0;OK;

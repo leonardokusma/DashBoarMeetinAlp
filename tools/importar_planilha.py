@@ -33,6 +33,10 @@ from importar_fichas import MESES_PT, PCT_CONTRATO, PCT_PADRAO, br, f2, gravar_c
 PLACAS = ["SEI2B55", "SEI2B56", "SEI2B52", "SEI0H92", "JCG8H84", "JCF7A22", "JCF7A27", "JCG0H51"]
 # Nomes da planilha -> nome usado na base (as fichas usam o nome completo da cidade)
 CIDADES = {"SAO MATHEUS": "SAO MATEUS DO SUL", "SAO MATEUS": "SAO MATEUS DO SUL", "SAO LOURENCO": "SAO LOURENCO DO OESTE"}
+# Correções confirmadas pelo usuário sobre valores da planilha: (mês, placa) -> campo -> (valor, motivo)
+CORRECOES = {
+    ("2026-11", "JCF7A27"): {"parc": (10000.0, "Uma parcela só (confirmado pelo usuário em 04/12/2026); a planilha lança R$ 20.000")},
+}
 UF_EXTRA = {"SAO JOSE DOS CAMPOS": "SP", "MAUA": "SP", "JOINVILLE": "SC", "CHAPECO": "SC", "PALHOCA": "SC"}
 
 
@@ -103,6 +107,12 @@ def main(arquivo, mes):
             planilha[placa] = {"fretes": ws.cell(i, 3).value, "fat": ws.cell(i, 5).value, "alp": ws.cell(i, 6).value,
                                "comb": float(ws.cell(i, 7).value or 0), "parc": float(ws.cell(i, 8).value or 0),
                                "manut": itens_formula(wsf.cell(i, 9).value), "livre": ws.cell(i, 10).value}
+    correcoes = []
+    for (m, placa), campos in CORRECOES.items():
+        if m == mes:
+            for campo, (valor, motivo) in campos.items():
+                correcoes.append((placa, campo, planilha[placa][campo], valor, motivo))
+                planilha[placa][campo] = valor
     faltam = [p for p in PLACAS if p not in planilha]
     if faltam:
         raise SystemExit(f"Placas sem linha na aba Faturamento por Placa: {faltam}")
@@ -174,7 +184,8 @@ def main(arquivo, mes):
         novos_desc.append(dict(base, grupo="Combustível", categoria="Combustível", subcategoria="Combustível (total da planilha)",
                                descricao="Combustível do mês (aba Faturamento por Placa)", valor=f2(p["comb"])))
         novos_desc.append(dict(base, grupo="Parcela", categoria="Parcela", subcategoria="Parcela do veículo", descricao="Parcela do mês",
-                               valor=f2(p["parc"]), alerta=("Planilha lança 2 parcelas no mês; a confirmar com a ficha" if p["parc"] > 10000 else "")))
+                               valor=f2(p["parc"]), alerta=("Planilha lança 2 parcelas no mês; a confirmar com a ficha" if p["parc"] > 10000 else ""),
+                               observacao=next((c[4] for c in correcoes if c[0] == placa and c[1] == "parc"), "")))
         for v in p["manut"]:
             cat, sub = categoria_manutencao(placa, v, historico)
             novos_desc.append(dict(base, grupo="Manutenção/IPVA/Seguro", categoria=cat, subcategoria=sub,
@@ -203,6 +214,12 @@ def main(arquivo, mes):
                                "diferenca": f2(vb - vx), "status": st, "observacao": ob})
             if st != "OK":
                 avisos.append(f"{placa} {item}: planilha {br(vx)} -> base {br(vb)} ({st}) {ob}")
+        for pl, campo, vx, vb, motivo in correcoes:
+            if pl == placa:
+                item = {"parc": "Parcela", "comb": "Combustível"}.get(campo, campo)
+                novas_conf.append({"mes_ref": mes, "placa": placa, "item": item, "valor_ficha_ou_excel": f2(vx), "valor_base": f2(vb),
+                                   "diferenca": f2(vb - vx), "status": "CORRIGIDO", "observacao": motivo})
+                avisos.append(f"{placa} {item}: planilha {br(vx)} -> base {br(vb)} (CORRIGIDO) {motivo}")
 
     # resumo mensal
     soma = lambda k: f2(sum(float(r[k]) for r in novos_resumo))

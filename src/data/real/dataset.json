@@ -34,7 +34,7 @@
   },
   "premissas": [
    "Julho a outubro vêm das fichas de acerto da ALP. Despesa ALP a 25% do frete (28% na SEI2B55); em outubro a ficha da JCG8H84 cobra 28% e a base recalcula a 25%.",
-   "Novembro vem da planilha de faturamento, até saírem as fichas. A base recalcula a 25% a SEI0H92 e a JCG8H84 (a planilha usa 28%) e usa a fórmula do Livre G1 na JCF7A27 (a planilha tem 0 digitado). As extras Adm de novembro repetem as de outubro.",
+   "Novembro vem da planilha de faturamento, até saírem as fichas. A base recalcula a 25% a SEI0H92 e a JCG8H84 (a planilha usa 28%) e usa a fórmula do Livre G1 na JCF7A27 (a planilha tem 0 digitado), com uma parcela só (a planilha lança duas). As extras Adm de novembro repetem as de outubro.",
    "Despesas G1 vêm dos relatórios do Sienge, só contas filhas de saídas. Contas pai não são somadas e as receitas são ignoradas.",
    "Impostos fora da conta: PIS, COFINS, CSLL, ICMS, reparcelamentos e retenções. Ficam apenas INSS e FGTS.",
    "Ajuda de custo cortada pela metade em setembro e outubro. Em agosto, a conta Benefícios fica integral.",
@@ -1116,20 +1116,18 @@
   {
    "mes": "2026-11",
    "placa": "JCF7A27",
-   "fretes": 5,
+   "fretes": 7,
    "semCte": 0,
-   "pesoKg": 118120.0,
-   "faturamento": 35243.92,
-   "despesaAlp": 8810.98,
+   "pesoKg": 161480.0,
+   "faturamento": 49829.77,
+   "despesaAlp": 12457.44,
    "pctAlp": 0.25,
    "combustivel": 19977.46,
-   "parcela": 20000.0,
+   "parcela": 10000.0,
    "manutencaoIpvaSeguro": 3989.53,
-   "livreG1": -17534.05,
+   "livreG1": 3405.34,
    "despesasExtrasRateio": 845.38,
-   "alertas": [
-    "Planilha lança 2 parcelas no mês; a confirmar com a ficha"
-   ],
+   "alertas": [],
    "manutencaoAlp": 3989.53,
    "sienge": {
     "Materiais": 214.58,
@@ -1140,7 +1138,7 @@
    },
    "siengeTotal": 14599.25,
    "siengeEstimado": 0.0,
-   "resultadoG1": -32978.68,
+   "resultadoG1": -12039.29,
    "manutencaoG1": 5537.09,
    "manutencaoTotal": 9526.62
   },
@@ -10193,7 +10191,7 @@
  },
  "conferencias": [
   {
-   "descricao": "Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 | nov 531.336,04)",
+   "descricao": "Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 | nov 545.921,89)",
    "ok": true
   },
   {

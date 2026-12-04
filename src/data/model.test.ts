@@ -34,20 +34,22 @@ describe('receita (valores de referência do guia)', () => {
     expect(near(f('2026-08'), 762758.53)).toBe(true);
     expect(near(f('2026-09'), 605630.37)).toBe(true);
     expect(near(f('2026-10'), 634029.18)).toBe(true);
-    expect(near(f('2026-11'), 531336.04)).toBe(true);
+    expect(near(f('2026-11'), 545921.89)).toBe(true);
   });
 
-  it('novembro pela planilha: 79 fretes (CT-e 9109 abaixo do TOTAL entra), contrato a 25% e Livre G1 pela fórmula', () => {
+  it('novembro pela planilha: 81 fretes (CT-e 9109 abaixo do TOTAL entra), contrato a 25%, JCF7A27 com 1 parcela e Livre G1 pela fórmula', () => {
     const nov = selectPlacaMes({ mes: '2026-11', placa: ALL_PLATES });
     const t = totalsOf(nov);
-    expect(t.fretes).toBe(79);
-    expect(near(t.livreG1, 60116.2)).toBe(true);
+    expect(t.fretes).toBe(81);
+    expect(near(t.livreG1, 81055.59)).toBe(true);
+    expect(near(t.parcela, 80000)).toBe(true);
     const p = (placa: string) => nov.find((r) => r.placa === placa)!;
     expect(near(p('SEI0H92').despesaAlp, 17642.44)).toBe(true);
     expect(near(p('JCG8H84').despesaAlp, 15267.0)).toBe(true);
     expect(near(p('SEI2B55').despesaAlp, 20062.33)).toBe(true);
-    expect(p('JCF7A27').fretes).toBe(5);
-    expect(near(p('JCF7A27').livreG1, -17534.05)).toBe(true);
+    expect(p('JCF7A27').fretes).toBe(7);
+    expect(near(p('JCF7A27').parcela, 10000)).toBe(true);
+    expect(near(p('JCF7A27').livreG1, 3405.34)).toBe(true);
     expect(dataset.dieselMes.some((d) => d.mes === '2026-11')).toBe(false);
   });
 
@@ -95,7 +97,7 @@ describe('Livre G1 e Resultado G1', () => {
     expect(near(r('2026-08'), 100194.36, 0.1)).toBe(true);
     expect(near(r('2026-09'), 5922.53, 0.1)).toBe(true);
     expect(near(r('2026-10'), -48861.51, 0.1)).toBe(true);
-    expect(near(r('2026-11'), -94651.21, 0.1)).toBe(true);
+    expect(near(r('2026-11'), -73711.82, 0.1)).toBe(true);
   });
 
   it('Resultado G1 = Livre G1 - Sienge - extras (Set)', () => {

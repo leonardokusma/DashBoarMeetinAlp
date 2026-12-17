@@ -9,10 +9,11 @@ Lê:
   linhas TOCO e de total ficam fora);
 - aba Faturamento por Placa: combustível, parcela e manutenção/IPVA/seguro de cada placa (os itens da
   manutenção vêm da fórmula da célula, ex. =1882,76+170+46,57).
-Regras (as mesmas de jul a out):
-- faturamento = soma dos fretes da aba Base;
-- despesa ALP = 25% do frete (28% na SEI2B55); se a planilha usar outro valor, a base recalcula (RECALCULADO);
-- Livre G1 = faturamento - ALP - combustível - parcela - manutenção (a fórmula, nunca o valor digitado);
+Regras (decisão do usuário em 17/12/2026: a planilha manda em receita e descontos Alp; os PDFs Sienge só nas contas G1):
+- faturamento, despesa ALP e Livre G1 = valores da aba Faturamento por Placa, mesmo digitados (status PLANILHA em
+  conferencia.csv, comparando com soma dos CT-e / % do contrato / fórmula);
+- se o faturamento difere da soma dos CT-e, entra uma linha "Ajuste (planilha)" em fretes.csv com a diferença;
+- se o Livre G1 difere da fórmula (valor somado à mão), entra um ajuste em Manutenção/IPVA/Seguro (descontos_alp.csv);
 - despesas G1 = Sienge do mês (despesas_g1_sienge.csv), se já importado; extras Adm do mês, rateadas por 8.
   Se o mês não tiver extras em despesas_extras_adm.csv, repete as do mês anterior (salário TS, aluguel, telefone).
 Substitui as linhas do mês em fretes.csv, descontos_alp.csv, resumo_mes_placa.csv, resumo_mensal.csv,
@@ -111,6 +112,8 @@ def main(arquivo, mes):
     for (m, placa), campos in CORRECOES.items():
         if m == mes:
             for campo, (valor, motivo) in campos.items():
+                if abs(planilha[placa][campo] - valor) < 0.005:
+                    continue  # a planilha já traz o valor certo
                 correcoes.append((placa, campo, planilha[placa][campo], valor, motivo))
                 planilha[placa][campo] = valor
     faltam = [p for p in PLACAS if p not in planilha]
@@ -167,15 +170,30 @@ def main(arquivo, mes):
                 "data": f["data"], "cliente": "", "origem_cidade": f["origem"], "origem_uf": uf.get(f["origem"], ""),
                 "destino_cidade": f["destino"], "destino_uf": uf.get(f["destino"], ""), "peso_kg": f["peso"] or "",
                 "motorista": f["motorista"], "carreta": f["carreta"], "valor_frete": f["valor"], "obs": f["obs"], "arquivo_origem": arq.name})
-        fat = f2(sum(f["valor"] for f in fx))
+        # Receita e descontos Alp = valores da aba Faturamento por Placa, mesmo digitados (decisão do usuário, 17/12/2026).
+        fat_fretes = f2(sum(f["valor"] for f in fx))
+        fat = f2(float(p["fat"] or 0))
+        if abs(fat - fat_fretes) >= 0.005:
+            novos_fretes.append({
+                "mes_ref": mes, "fonte": fonte, "placa": placa, "tipo_receita": "Ajuste (planilha)", "cte": "", "nf_cliente": "",
+                "data": f"{mes}-01", "cliente": "", "origem_cidade": "", "origem_uf": "", "destino_cidade": "", "destino_uf": "", "peso_kg": "",
+                "motorista": "", "carreta": "", "valor_frete": f2(fat - fat_fretes),
+                "obs": f"Faturamento da aba Faturamento por Placa (R$ {br(fat)}) difere da soma dos CT-e da aba Base (R$ {br(fat_fretes)})",
+                "arquivo_origem": arq.name})
         peso = sum(f["peso"] or 0 for f in fx)
         pct = PCT_CONTRATO.get(placa, PCT_PADRAO)
-        alp = f2(fat * pct)
-        alp_pl = float(p["alp"] or 0)
-        alp_ok = abs(alp_pl - alp) <= 0.05
+        alp_regra = f2(fat_fretes * pct)
+        alp = f2(float(p["alp"] or 0))
+        alp_ok = abs(alp - alp_regra) <= 0.05
         manut = f2(sum(p["manut"]))
+        livre_formula = f2(fat - alp - p["comb"] - p["parc"] - manut)
+        livre = f2(float(p["livre"] or 0))
+        ajuste_livre = f2(livre - livre_formula)
+        if abs(ajuste_livre) < 0.02:  # só arredondamento de centavo
+            livre, ajuste_livre = livre_formula, 0.0
+        if ajuste_livre:
+            manut = f2(manut - ajuste_livre)
         desc_tot = f2(p["comb"] + p["parc"] + manut)
-        livre = f2(fat - alp - desc_tot)
         sg = f2(sienge_pl[placa]) if tem_sienge else None
 
         base = {"mes_ref": mes, "fonte": fonte, "placa": placa, "data": f"{mes}-01", "natureza": "Débito", "observacao": "",
@@ -190,6 +208,11 @@ def main(arquivo, mes):
             cat, sub = categoria_manutencao(placa, v, historico)
             novos_desc.append(dict(base, grupo="Manutenção/IPVA/Seguro", categoria=cat, subcategoria=sub,
                                    descricao="Item da fórmula de manutenção da planilha", observacao="Categoria pelo histórico das fichas", valor=f2(v)))
+        if abs(ajuste_livre) >= 0.005:
+            novos_desc.append(dict(base, natureza="Crédito" if ajuste_livre > 0 else "Débito", grupo="Manutenção/IPVA/Seguro",
+                                   categoria="Ajuste da planilha", subcategoria="Ajuste manual no Livre G1",
+                                   descricao=f"Valor somado à mão na fórmula do Livre G1 da planilha ({'+' if ajuste_livre > 0 else '-'}{br(abs(ajuste_livre))})",
+                                   observacao="Mantido por decisão do usuário (17/12/2026)", valor=f2(-ajuste_livre)))
 
         novos_resumo.append({
             "mes_ref": mes, "placa": placa, "qtd_fretes": len(fx), "qtd_lancamentos_sem_cte": 0, "peso_kg": f2(float(peso)) if peso else "",
@@ -199,16 +222,16 @@ def main(arquivo, mes):
             "resultado_g1": "" if sg is None else f2(livre - sg - rateio),
             "sienge_status": "Comprometido" if tem_sienge else "", "descontos_completos": "Não (planilha, a confirmar com a ficha)", "fonte": "Planilha"})
 
-        livre_pl = float(p["livre"] or 0)
+        # valor_ficha_ou_excel = pela regra (soma dos CT-e, % do contrato, fórmula); valor_base = o da planilha, que é o usado
         for item, vx, vb, st, ob in (
-            ("Total frete", float(p["fat"] or 0), fat, "OK" if abs(float(p["fat"] or 0) - fat) < 0.005 else "DIVERGE",
-             "" if abs(float(p["fat"] or 0) - fat) < 0.005 else "Soma dos fretes da aba Base"),
+            ("Total frete", fat_fretes, fat, "OK" if abs(fat - fat_fretes) < 0.005 else "PLANILHA",
+             "" if abs(fat - fat_fretes) < 0.005 else "Faturamento digitado na planilha; difere da soma dos CT-e da aba Base (linha 'Ajuste (planilha)' em fretes.csv)"),
             ("Quantidade de fretes", float(p["fretes"] or 0), float(len(fx)), "OK" if p["fretes"] == len(fx) else "DIVERGE",
              "" if p["fretes"] == len(fx) else "Fretes da aba Base, inclusive abaixo do TOTAL"),
-            ("Contrato (% Alp)", alp_pl, alp, "OK" if alp_ok else "RECALCULADO",
-             "" if alp_ok else f"Planilha usa {alp_pl / fat:.0%} do frete; base usa {pct:.0%} do contrato"),
-            ("Livre G1", livre_pl, livre, "OK" if abs(livre_pl - livre) < 0.05 else ("RECALCULADO" if not alp_ok else "DIVERGE"),
-             "" if abs(livre_pl - livre) < 0.05 else ("Reflete o contrato recalculado" if not alp_ok else "Planilha tem valor digitado; base usa a fórmula")),
+            ("Contrato (% Alp)", alp_regra, alp, "OK" if alp_ok else "PLANILHA",
+             "" if alp_ok else f"Planilha cobra {alp / fat_fretes:.1%} dos CT-e; contrato seria {pct:.0%} (R$ {br(alp_regra)}); vale a planilha"),
+            ("Livre G1", livre_formula, livre, "OK" if abs(ajuste_livre) < 0.005 else "PLANILHA",
+             "" if abs(ajuste_livre) < 0.005 else f"Fórmula da planilha soma {br(ajuste_livre)} à mão; mantido (ajuste em descontos_alp.csv)"),
         ):
             novas_conf.append({"mes_ref": mes, "placa": placa, "item": item, "valor_ficha_ou_excel": f2(vx), "valor_base": f2(vb),
                                "diferenca": f2(vb - vx), "status": st, "observacao": ob})
@@ -253,7 +276,7 @@ def main(arquivo, mes):
         print("AVISO", a)
     if extras_novas:
         print(f"AVISO extras Adm de {mes} repetidas do mês anterior: R$ {br(extras_total)}")
-    print(f"{mes}: {len(novos_fretes)} fretes", {k: rm[k] for k in ("faturamento_bruto", "valor_alp", "combustivel", "parcela",
+    print(f"{mes}: {sum(1 for f in novos_fretes if f['cte'] != '')} fretes", {k: rm[k] for k in ("faturamento_bruto", "valor_alp", "combustivel", "parcela",
                                                                      "manutencao_ipva_seguro", "livre_g1", "despesas_g1_sienge", "resultado_g1")})
 
 

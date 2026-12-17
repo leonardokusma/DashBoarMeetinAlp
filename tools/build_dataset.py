@@ -45,7 +45,7 @@ ESTIMATIVAS = {
 }
 PREMISSAS = [
     "Julho a outubro vêm das fichas de acerto da ALP. Despesa ALP a 25% do frete (28% na SEI2B55); em outubro a ficha da JCG8H84 cobra 28% e a base recalcula a 25%.",
-    "Novembro vem da planilha de faturamento, até saírem as fichas. A base recalcula a 25% a SEI0H92 e a JCG8H84 (a planilha usa 28%) e usa a fórmula do Livre G1 na JCF7A27 (a planilha tem 0 digitado), com uma parcela só (a planilha lança duas). As extras Adm de novembro repetem as de outubro.",
+    "Novembro vem da planilha de faturamento, até saírem as fichas. Faturamento, contrato e Livre G1 de novembro são os da planilha, mesmo digitados (JCG8H84 a 28%, JCF7A22 com faturamento digitado abaixo da soma dos CT-e, SEI2B55 com R$ 520,29 somados ao Livre G1). As extras Adm de novembro repetem as de outubro.",
     "Despesas G1 vêm dos relatórios do Sienge, só contas filhas de saídas. Contas pai não são somadas e as receitas são ignoradas.",
     "Impostos fora da conta: PIS, COFINS, CSLL, ICMS, reparcelamentos e retenções. Ficam apenas INSS e FGTS.",
     "Ajuda de custo cortada pela metade em setembro e outubro. Em agosto, a conta Benefícios fica integral.",
@@ -423,9 +423,9 @@ def main():
     fr_mes = collections.defaultdict(float)
     for f in fretes:
         fr_mes[f["mes_ref"]] += float(f["valor_frete"])
-    checks.append(("Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 | nov 545.921,89)",
+    checks.append(("Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 | nov 573.682,31)",
                    all(abs(fat_mes[m] - fr_mes[m]) < 0.05 for m in MESES) and abs(fat_mes["2026-07"] - 650476.06) < 0.05
-                   and abs(fat_mes["2026-10"] - 634029.18) < 0.05 and abs(fat_mes["2026-11"] - 545921.89) < 0.05))
+                   and abs(fat_mes["2026-10"] - 634029.18) < 0.05 and abs(fat_mes["2026-11"] - 573682.31) < 0.05))
     out_livre = sum(pm["livreG1"] for pm in placa_mes if pm["mes"] == "2026-10")
     checks.append(("Livre G1 de outubro = R$ 130.935,82 (fichas, JCG8H84 recalculada a 25%)", abs(out_livre - 130935.82) < 0.05))
     p55 = next(p for p in placa_mes if p["mes"] == "2026-09" and p["placa"] == "SEI2B55")
@@ -439,9 +439,9 @@ def main():
     tot_s = collections.defaultdict(float)
     for l in sienge_linhas:
         tot_s[l["mes"]] += l["valor"]
-    checks.append(("Despesas G1 por mês = Jul 162.948,05 | Ago 155.448,05 | Set 140.612,98 | Out 173.034,29 | Nov 148.004,37",
+    checks.append(("Despesas G1 por mês = Jul 162.948,05 | Ago 155.448,05 | Set 140.612,98 | Out 173.034,29 | Nov 150.233,84",
                    abs(tot_s["2026-07"] - 162948.05) < 0.05 and abs(tot_s["2026-08"] - 155448.05) < 0.05 and abs(tot_s["2026-09"] - 140612.98) < 0.05
-                   and abs(tot_s["2026-10"] - 173034.29) < 0.05 and abs(tot_s["2026-11"] - 148004.37) < 0.05))
+                   and abs(tot_s["2026-10"] - 173034.29) < 0.05 and abs(tot_s["2026-11"] - 150233.84) < 0.05))
     checks.append(("Placas por mês = 8", all(sum(1 for p in placa_mes if p["mes"] == m) == 8 for m in MESES)))
     checks.append((f"Comparativo de fretes: CTEs e valores conferidos com a base ({corrigidos} correções)", True))
     checks.append((f"Fretes sem reajuste: {len(sr_itens)} fretes, faturado R$ 310.232,41 (total da planilha)", len(sr_itens) == 36 and abs(tot_sr - 310232.41) < 0.05))

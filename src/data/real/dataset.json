@@ -27,14 +27,14 @@
    "JCF7A27",
    "JCG0H51"
   ],
-  "gerado": "2026-12-04",
+  "gerado": "2026-12-17",
   "estimativas": {
    "2026-07": "Sem relatório do Sienge. Despesas G1 estimadas com o modelo de agosto, já com a folha, mais R$ 10.000.",
    "2026-08": "Folha de pagamento completada com o modelo de setembro, com salários, INSS e FGTS, e R$ 2.500 a mais na JCG0H51."
   },
   "premissas": [
    "Julho a outubro vêm das fichas de acerto da ALP. Despesa ALP a 25% do frete (28% na SEI2B55); em outubro a ficha da JCG8H84 cobra 28% e a base recalcula a 25%.",
-   "Novembro vem da planilha de faturamento, até saírem as fichas. A base recalcula a 25% a SEI0H92 e a JCG8H84 (a planilha usa 28%) e usa a fórmula do Livre G1 na JCF7A27 (a planilha tem 0 digitado), com uma parcela só (a planilha lança duas). As extras Adm de novembro repetem as de outubro.",
+   "Novembro vem da planilha de faturamento, até saírem as fichas. Faturamento, contrato e Livre G1 de novembro são os da planilha, mesmo digitados (JCG8H84 a 28%, JCF7A22 com faturamento digitado abaixo da soma dos CT-e, SEI2B55 com R$ 520,29 somados ao Livre G1). As extras Adm de novembro repetem as de outubro.",
    "Despesas G1 vêm dos relatórios do Sienge, só contas filhas de saídas. Contas pai não são somadas e as receitas são ignoradas.",
    "Impostos fora da conta: PIS, COFINS, CSLL, ICMS, reparcelamentos e retenções. Ficam apenas INSS e FGTS.",
    "Ajuda de custo cortada pela metade em setembro e outubro. Em agosto, a conta Benefícios fica integral.",
@@ -944,75 +944,75 @@
   {
    "mes": "2026-11",
    "placa": "SEI2B55",
-   "fretes": 10,
+   "fretes": 13,
    "semCte": 0,
    "pesoKg": 257790.0,
-   "faturamento": 71651.18,
-   "despesaAlp": 20062.33,
+   "faturamento": 76001.18,
+   "despesaAlp": 21280.33,
    "pctAlp": 0.28,
-   "combustivel": 29945.76,
+   "combustivel": 25716.88,
    "parcela": 10000.0,
-   "manutencaoIpvaSeguro": 8671.18,
-   "livreG1": 2971.91,
+   "manutencaoIpvaSeguro": 6795.19,
+   "livreG1": 12208.78,
    "despesasExtrasRateio": 845.38,
    "alertas": [],
-   "manutencaoAlp": 8671.18,
+   "manutencaoAlp": 6795.19,
    "sienge": {
     "Materiais": 215.78,
     "Mão de obra": 9556.85,
-    "Veículos, peças e pneus": 1169.36,
+    "Veículos, peças e pneus": 2359.36,
     "Encargos INSS e FGTS": 5676.39
    },
-   "siengeTotal": 16618.38,
+   "siengeTotal": 17808.38,
    "siengeEstimado": 0.0,
-   "resultadoG1": -14491.85,
-   "manutencaoG1": 1109.36,
-   "manutencaoTotal": 9780.54
+   "resultadoG1": -6444.98,
+   "manutencaoG1": 2299.36,
+   "manutencaoTotal": 9094.55
   },
   {
    "mes": "2026-11",
    "placa": "SEI2B56",
    "fretes": 10,
    "semCte": 0,
-   "pesoKg": 252790.0,
+   "pesoKg": 250790.0,
    "faturamento": 76871.8,
    "despesaAlp": 19217.95,
    "pctAlp": 0.25,
-   "combustivel": 28529.93,
+   "combustivel": 26488.52,
    "parcela": 10000.0,
-   "manutencaoIpvaSeguro": 3808.99,
-   "livreG1": 15314.93,
+   "manutencaoIpvaSeguro": 8119.03,
+   "livreG1": 13046.3,
    "despesasExtrasRateio": 845.38,
    "alertas": [],
-   "manutencaoAlp": 3808.99,
+   "manutencaoAlp": 8119.03,
    "sienge": {
     "Materiais": 214.58,
     "Mão de obra": 14039.67,
-    "Veículos, peças e pneus": 1810.88,
+    "Veículos, peças e pneus": 1970.88,
     "Encargos INSS e FGTS": 5676.39
    },
-   "siengeTotal": 21741.52,
+   "siengeTotal": 21901.52,
    "siengeEstimado": 0.0,
-   "resultadoG1": -7271.97,
-   "manutencaoG1": 1810.88,
-   "manutencaoTotal": 5619.87
+   "resultadoG1": -9700.6,
+   "manutencaoG1": 1970.88,
+   "manutencaoTotal": 10089.91
   },
   {
    "mes": "2026-11",
    "placa": "SEI2B52",
-   "fretes": 11,
+   "fretes": 12,
    "semCte": 0,
-   "pesoKg": 251830.0,
-   "faturamento": 70730.43,
-   "despesaAlp": 17682.61,
+   "pesoKg": 229380.0,
+   "faturamento": 77818.54,
+   "despesaAlp": 19454.64,
    "pctAlp": 0.25,
-   "combustivel": 23456.93,
+   "combustivel": 26279.14,
    "parcela": 10000.0,
-   "manutencaoIpvaSeguro": 6194.69,
-   "livreG1": 13396.2,
+   "manutencaoIpvaSeguro": 7065.76,
+   "livreG1": 15019.0,
    "despesasExtrasRateio": 845.38,
    "alertas": [],
-   "manutencaoAlp": 6194.69,
+   "manutencaoAlp": 7065.76,
    "sienge": {
     "Materiais": 214.58,
     "Mão de obra": 11181.3,
@@ -1021,28 +1021,26 @@
    },
    "siengeTotal": 19221.61,
    "siengeEstimado": 0.0,
-   "resultadoG1": -6670.79,
+   "resultadoG1": -5047.99,
    "manutencaoG1": 2149.34,
-   "manutencaoTotal": 8344.03
+   "manutencaoTotal": 9215.1
   },
   {
    "mes": "2026-11",
    "placa": "SEI0H92",
-   "fretes": 10,
+   "fretes": 12,
    "semCte": 0,
-   "pesoKg": 223690.0,
-   "faturamento": 70569.75,
-   "despesaAlp": 17642.44,
+   "pesoKg": 224730.0,
+   "faturamento": 76682.87,
+   "despesaAlp": 19170.72,
    "pctAlp": 0.25,
-   "combustivel": 28952.42,
+   "combustivel": 25466.89,
    "parcela": 10000.0,
-   "manutencaoIpvaSeguro": 5904.43,
-   "livreG1": 8070.46,
+   "manutencaoIpvaSeguro": 3461.65,
+   "livreG1": 18583.61,
    "despesasExtrasRateio": 845.38,
-   "alertas": [
-    "Despesa ALP recalculada: Planilha usa 28% do frete; base usa 25% do contrato (ficha R$ 20000.16, base R$ 17642.44)."
-   ],
-   "manutencaoAlp": 5904.43,
+   "alertas": [],
+   "manutencaoAlp": 3461.65,
    "sienge": {
     "Materiais": 726.46,
     "Mão de obra": 8593.75,
@@ -1051,28 +1049,26 @@
    },
    "siengeTotal": 15537.64,
    "siengeEstimado": 0.0,
-   "resultadoG1": -8312.56,
+   "resultadoG1": 2200.59,
    "manutencaoG1": 541.04,
-   "manutencaoTotal": 6445.47
+   "manutencaoTotal": 4002.69
   },
   {
    "mes": "2026-11",
    "placa": "JCG8H84",
-   "fretes": 9,
+   "fretes": 12,
    "semCte": 0,
-   "pesoKg": 238080.0,
-   "faturamento": 61068.01,
-   "despesaAlp": 15267.0,
+   "pesoKg": 263930.0,
+   "faturamento": 71355.01,
+   "despesaAlp": 19979.4,
    "pctAlp": 0.25,
-   "combustivel": 25900.97,
+   "combustivel": 20015.24,
    "parcela": 10000.0,
-   "manutencaoIpvaSeguro": 3526.03,
-   "livreG1": 6374.01,
+   "manutencaoIpvaSeguro": 3099.26,
+   "livreG1": 18261.11,
    "despesasExtrasRateio": 845.38,
-   "alertas": [
-    "Despesa ALP recalculada: Planilha usa 28% do frete; base usa 25% do contrato (ficha R$ 17099.04, base R$ 15267.0)."
-   ],
-   "manutencaoAlp": 3526.03,
+   "alertas": [],
+   "manutencaoAlp": 3099.26,
    "sienge": {
     "Materiais": 214.58,
     "Mão de obra": 10949.61,
@@ -1081,9 +1077,9 @@
    },
    "siengeTotal": 20134.95,
    "siengeEstimado": 0.0,
-   "resultadoG1": -14606.32,
+   "resultadoG1": -2719.22,
    "manutencaoG1": 3294.37,
-   "manutencaoTotal": 6820.4
+   "manutencaoTotal": 6393.63
   },
   {
    "mes": "2026-11",
@@ -1091,16 +1087,16 @@
    "fretes": 13,
    "semCte": 0,
    "pesoKg": 243640.0,
-   "faturamento": 74791.03,
-   "despesaAlp": 18697.76,
+   "faturamento": 67502.08,
+   "despesaAlp": 16875.52,
    "pctAlp": 0.25,
-   "combustivel": 17028.48,
+   "combustivel": 19238.49,
    "parcela": 10000.0,
-   "manutencaoIpvaSeguro": 5457.67,
-   "livreG1": 23607.12,
+   "manutencaoIpvaSeguro": 1898.86,
+   "livreG1": 19489.21,
    "despesasExtrasRateio": 845.38,
    "alertas": [],
-   "manutencaoAlp": 5457.67,
+   "manutencaoAlp": 1898.86,
    "sienge": {
     "Materiais": 214.58,
     "Mão de obra": 8450.12,
@@ -1109,66 +1105,66 @@
    },
    "siengeTotal": 20593.97,
    "siengeEstimado": 0.0,
-   "resultadoG1": 2167.77,
+   "resultadoG1": -1950.14,
    "manutencaoG1": 6252.88,
-   "manutencaoTotal": 11710.55
+   "manutencaoTotal": 8151.74
   },
   {
    "mes": "2026-11",
    "placa": "JCF7A27",
-   "fretes": 7,
+   "fretes": 8,
    "semCte": 0,
    "pesoKg": 161480.0,
-   "faturamento": 49829.77,
-   "despesaAlp": 12457.44,
+   "faturamento": 51279.77,
+   "despesaAlp": 12819.94,
    "pctAlp": 0.25,
-   "combustivel": 19977.46,
+   "combustivel": 15509.66,
    "parcela": 10000.0,
-   "manutencaoIpvaSeguro": 3989.53,
-   "livreG1": 3405.34,
+   "manutencaoIpvaSeguro": 5649.23,
+   "livreG1": 7300.94,
    "despesasExtrasRateio": 845.38,
    "alertas": [],
-   "manutencaoAlp": 3989.53,
+   "manutencaoAlp": 5649.23,
    "sienge": {
-    "Materiais": 214.58,
+    "Materiais": 334.58,
     "Mão de obra": 2213.74,
     "Veículos, peças e pneus": 5537.09,
-    "Outros": 957.45,
+    "Outros": 1576.92,
     "Encargos INSS e FGTS": 5676.39
    },
-   "siengeTotal": 14599.25,
+   "siengeTotal": 15338.72,
    "siengeEstimado": 0.0,
-   "resultadoG1": -12039.29,
+   "resultadoG1": -8883.16,
    "manutencaoG1": 5537.09,
-   "manutencaoTotal": 9526.62
+   "manutencaoTotal": 11186.32
   },
   {
    "mes": "2026-11",
    "placa": "JCG0H51",
-   "fretes": 11,
+   "fretes": 12,
    "semCte": 0,
-   "pesoKg": 263820.0,
-   "faturamento": 70409.92,
-   "despesaAlp": 17602.48,
+   "pesoKg": 286830.0,
+   "faturamento": 76171.06,
+   "despesaAlp": 19042.77,
    "pctAlp": 0.25,
-   "combustivel": 31073.91,
+   "combustivel": 27313.52,
    "parcela": 10000.0,
-   "manutencaoIpvaSeguro": 3817.91,
-   "livreG1": 7915.62,
+   "manutencaoIpvaSeguro": 3356.15,
+   "livreG1": 16458.62,
    "despesasExtrasRateio": 845.38,
    "alertas": [],
-   "manutencaoAlp": 3817.91,
+   "manutencaoAlp": 3356.15,
    "sienge": {
     "Materiais": 214.58,
     "Mão de obra": 6805.12,
-    "Veículos, peças e pneus": 6860.96,
+    "Veículos, peças e pneus": 7000.96,
     "Encargos INSS e FGTS": 5676.39
    },
-   "siengeTotal": 19557.05,
+   "siengeTotal": 19697.05,
    "siengeEstimado": 0.0,
-   "resultadoG1": -12486.81,
-   "manutencaoG1": 6860.96,
-   "manutencaoTotal": 10678.87
+   "resultadoG1": -4083.81,
+   "manutencaoG1": 6940.96,
+   "manutencaoTotal": 10297.11
   }
  ],
  "extras": [
@@ -4228,6 +4224,15 @@
   {
    "mes": "2026-11",
    "placa": "JCF7A27",
+   "grupo": "Materiais",
+   "codigo": "2.01.10.09",
+   "conta": "Traslados e Deslocamentos",
+   "valor": 120.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
    "grupo": "Mão de obra",
    "codigo": "2.01.03.01",
    "conta": "Salários e Ordenados",
@@ -4258,7 +4263,7 @@
    "grupo": "Outros",
    "codigo": "2.01.07.01",
    "conta": "Passagens - Viagens",
-   "valor": 397.45,
+   "valor": 806.92,
    "estimado": 0.0
   },
   {
@@ -4267,7 +4272,7 @@
    "grupo": "Outros",
    "codigo": "2.01.07.02",
    "conta": "Hospedagem - Viagens",
-   "valor": 560.0,
+   "valor": 770.0,
    "estimado": 0.0
   },
   {
@@ -4373,9 +4378,18 @@
    "mes": "2026-11",
    "placa": "JCG0H51",
    "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.09",
+   "conta": "Pedágio/Estacionamento",
+   "valor": 60.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "grupo": "Veículos, peças e pneus",
    "codigo": "2.01.05.13",
    "conta": "Pneus e Serviço de Borracharia",
-   "valor": 5255.01,
+   "valor": 5335.01,
    "estimado": 0.0
   },
   {
@@ -4643,6 +4657,15 @@
    "mes": "2026-11",
    "placa": "SEI2B55",
    "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.06",
+   "conta": "Serviços de Manutenção - Equip,Veiculos e Maquinas",
+   "valor": 595.0,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "grupo": "Veículos, peças e pneus",
    "codigo": "2.01.05.09",
    "conta": "Pedágio/Estacionamento",
    "valor": 60.0,
@@ -4654,7 +4677,7 @@
    "grupo": "Veículos, peças e pneus",
    "codigo": "2.01.05.13",
    "conta": "Pneus e Serviço de Borracharia",
-   "valor": 594.98,
+   "valor": 1189.98,
    "estimado": 0.0
   },
   {
@@ -4709,6 +4732,15 @@
    "codigo": "2.01.05.05",
    "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
    "valor": 1810.88,
+   "estimado": 0.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "grupo": "Veículos, peças e pneus",
+   "codigo": "2.01.05.13",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 160.0,
    "estimado": 0.0
   }
  ],
@@ -5511,56 +5543,84 @@
    "placa": "JCF7A22",
    "origem": "ALP",
    "conta": "Manutenção",
-   "valor": 3997.47
+   "valor": 1416.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A22",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 450.86
   },
   {
    "mes": "2026-11",
    "placa": "JCF7A22",
    "origem": "ALP",
    "conta": "Seguro",
-   "valor": 1460.2
+   "valor": 32.0
   },
   {
    "mes": "2026-11",
    "placa": "JCF7A27",
    "origem": "ALP",
    "conta": "Manutenção",
-   "valor": 3989.53
+   "valor": 3760.11
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 450.86
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCF7A27",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1438.26
   },
   {
    "mes": "2026-11",
    "placa": "JCG0H51",
    "origem": "ALP",
    "conta": "Manutenção",
-   "valor": 2363.8
+   "valor": 1409.2
+  },
+  {
+   "mes": "2026-11",
+   "placa": "JCG0H51",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 450.86
   },
   {
    "mes": "2026-11",
    "placa": "JCG0H51",
    "origem": "ALP",
    "conta": "Seguro",
-   "valor": 1454.11
+   "valor": 1496.09
   },
   {
    "mes": "2026-11",
    "placa": "JCG8H84",
    "origem": "ALP",
    "conta": "Manutenção",
-   "valor": 1035.57
+   "valor": 437.38
   },
   {
    "mes": "2026-11",
    "placa": "JCG8H84",
    "origem": "ALP",
    "conta": "Rastreamento/Câmeras",
-   "valor": 571.8
+   "valor": 741.8
   },
   {
    "mes": "2026-11",
    "placa": "JCG8H84",
    "origem": "ALP",
    "conta": "Seguro",
-   "valor": 1918.66
+   "valor": 1920.08
   },
   {
    "mes": "2026-11",
@@ -5573,78 +5633,78 @@
    "mes": "2026-11",
    "placa": "SEI0H92",
    "origem": "ALP",
-   "conta": "Manutenção",
-   "valor": 2771.91
+   "conta": "Rastreamento/Câmeras",
+   "valor": 511.74
   },
   {
    "mes": "2026-11",
    "placa": "SEI0H92",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1919.21
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "ALP",
+   "conta": "IPVA/Licenciamento",
+   "valor": 1030.7
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 3541.75
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "ALP",
+   "conta": "Rastreamento/Câmeras",
+   "valor": 571.8
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B52",
+   "origem": "ALP",
+   "conta": "Seguro",
+   "valor": 1921.51
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "ALP",
+   "conta": "Ajuste da planilha",
+   "valor": -520.29
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "ALP",
+   "conta": "IPVA/Licenciamento",
+   "valor": 1030.7
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "ALP",
+   "conta": "Manutenção",
+   "valor": 4232.02
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
    "origem": "ALP",
    "conta": "Rastreamento/Câmeras",
    "valor": 170.0
   },
   {
    "mes": "2026-11",
-   "placa": "SEI0H92",
-   "origem": "ALP",
-   "conta": "Seguro",
-   "valor": 1931.82
-  },
-  {
-   "mes": "2026-11",
-   "placa": "SEI2B52",
-   "origem": "ALP",
-   "conta": "IPVA/Licenciamento",
-   "valor": 1030.7
-  },
-  {
-   "mes": "2026-11",
-   "placa": "SEI2B52",
-   "origem": "ALP",
-   "conta": "Manutenção",
-   "valor": 2676.13
-  },
-  {
-   "mes": "2026-11",
-   "placa": "SEI2B52",
-   "origem": "ALP",
-   "conta": "Rastreamento/Câmeras",
-   "valor": 571.8
-  },
-  {
-   "mes": "2026-11",
-   "placa": "SEI2B52",
-   "origem": "ALP",
-   "conta": "Seguro",
-   "valor": 1916.06
-  },
-  {
-   "mes": "2026-11",
-   "placa": "SEI2B55",
-   "origem": "ALP",
-   "conta": "IPVA/Licenciamento",
-   "valor": 1030.7
-  },
-  {
-   "mes": "2026-11",
-   "placa": "SEI2B55",
-   "origem": "ALP",
-   "conta": "Manutenção",
-   "valor": 5139.89
-  },
-  {
-   "mes": "2026-11",
-   "placa": "SEI2B55",
-   "origem": "ALP",
-   "conta": "Rastreamento/Câmeras",
-   "valor": 571.26
-  },
-  {
-   "mes": "2026-11",
    "placa": "SEI2B55",
    "origem": "ALP",
    "conta": "Seguro",
-   "valor": 1929.33
+   "valor": 1882.76
   },
   {
    "mes": "2026-11",
@@ -5658,7 +5718,7 @@
    "placa": "SEI2B56",
    "origem": "ALP",
    "conta": "Manutenção",
-   "valor": 282.75
+   "valor": 4605.76
   },
   {
    "mes": "2026-11",
@@ -5672,7 +5732,7 @@
    "placa": "SEI2B56",
    "origem": "ALP",
    "conta": "Seguro",
-   "valor": 1933.05
+   "valor": 1920.08
   },
   {
    "mes": "2026-07",
@@ -6442,7 +6502,7 @@
    "placa": "JCG0H51",
    "origem": "G1",
    "conta": "Pneus e Serviço de Borracharia",
-   "valor": 5255.01
+   "valor": 5335.01
   },
   {
    "mes": "2026-11",
@@ -6504,8 +6564,15 @@
    "mes": "2026-11",
    "placa": "SEI2B55",
    "origem": "G1",
+   "conta": "Serviços de Manutenção - Equip,Veiculos e Maquinas",
+   "valor": 595.0
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B55",
+   "origem": "G1",
    "conta": "Pneus e Serviço de Borracharia",
-   "valor": 594.98
+   "valor": 1189.98
   },
   {
    "mes": "2026-11",
@@ -6513,6 +6580,13 @@
    "origem": "G1",
    "conta": "Peças e Componentes - Equip/Veiculos/ Maquina",
    "valor": 1810.88
+  },
+  {
+   "mes": "2026-11",
+   "placa": "SEI2B56",
+   "origem": "G1",
+   "conta": "Pneus e Serviço de Borracharia",
+   "valor": 160.0
   }
  ],
  "comparativo": [
@@ -10191,7 +10265,7 @@
  },
  "conferencias": [
   {
-   "descricao": "Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 | nov 545.921,89)",
+   "descricao": "Faturamento por mês = soma dos fretes (jul 650.476,06 | ago 762.758,53 | set 605.630,37 | out 634.029,18 | nov 573.682,31)",
    "ok": true
   },
   {
@@ -10211,7 +10285,7 @@
    "ok": true
   },
   {
-   "descricao": "Despesas G1 por mês = Jul 162.948,05 | Ago 155.448,05 | Set 140.612,98 | Out 173.034,29 | Nov 148.004,37",
+   "descricao": "Despesas G1 por mês = Jul 162.948,05 | Ago 155.448,05 | Set 140.612,98 | Out 173.034,29 | Nov 150.233,84",
    "ok": true
   },
   {
